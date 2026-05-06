@@ -1,0 +1,73 @@
+/* Farmhub shared components — small, reusable primitives.
+   Load AFTER shell.css. These supersede ad-hoc versions scattered in shell.css. */
+
+/* ---------- PageHeader ---------- */
+.fh-page-header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.fh-page-header .phh-title{margin:0 0 4px;font-size:24px;font-weight:700;letter-spacing:-0.02em;color:var(--app-strong)}
+.fh-page-header .phh-sub{font-size:13px;color:var(--color-dim);margin:0}
+.fh-page-header .phh-actions{display:flex;align-items:center;gap:10px}
+
+/* ---------- Metric (canonical) ---------- */
+.fh-metric{background:#fff;border:1px solid var(--app-border-strong);border-radius:var(--radius-md);padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-height:72px;justify-content:center}
+.fh-metric .m-lbl{font-size:11px;color:var(--color-dim);font-weight:600;letter-spacing:0.04em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.fh-metric .m-val{font-size:20px;font-weight:700;color:var(--app-strong);font-variant-numeric:tabular-nums;letter-spacing:-0.01em;line-height:1.1}
+.fh-metric .m-val .ccy{font-size:11px;color:var(--color-dim);font-weight:500;margin-left:3px}
+.fh-metric .m-delta{font-size:11px;font-weight:600;color:var(--color-dim)}
+.fh-metric.tone-danger{background:var(--status-danger-bg);border-color:transparent}
+.fh-metric.tone-danger .m-lbl{color:var(--app-red)}
+.fh-metric.tone-warning{background:var(--status-warning-bg);border-color:transparent}
+.fh-metric.tone-warning .m-lbl{color:var(--app-orange-text)}
+.fh-metric.tone-primary{background:var(--app-primary-tint);border-color:transparent}
+.fh-metric.tone-primary .m-lbl{color:var(--app-primary)}
+.fh-metric.tone-muted{background:var(--app-surface);border-color:transparent}
+
+.fh-metric-row{display:grid;gap:10px}
+.fh-metric-row.cols-3{grid-template-columns:repeat(3,1fr)}
+.fh-metric-row.cols-4{grid-template-columns:repeat(4,1fr)}
+.fh-metric-row.cols-5{grid-template-columns:repeat(5,1fr)}
+
+/* ---------- StatusChip (unified) ---------- */
+.fh-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap}
+.fh-chip::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.fh-chip.tone-danger{background:var(--status-danger-bg);color:var(--app-red)}
+.fh-chip.tone-warning{background:var(--status-warning-bg);color:var(--app-orange-text)}
+.fh-chip.tone-success{background:var(--status-success-bg);color:var(--app-green)}
+.fh-chip.tone-info{background:var(--status-info-bg);color:var(--app-blue)}
+.fh-chip.tone-caution{background:var(--status-caution-bg);color:var(--status-caution)}
+.fh-chip.tone-muted{background:var(--app-surface);color:var(--color-dim)}
+.fh-chip.no-dot::before{display:none}
+
+/* ---------- DueChip (semantic due-date marker) ---------- */
+.fh-due{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:0.02em}
+.fh-due::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.fh-due.severity-hard{color:var(--app-red)}          /* >30d overdue */
+.fh-due.severity-medium{color:var(--app-orange-text)} /* 8-30d overdue */
+.fh-due.severity-soft{color:var(--status-caution)}    /* 1-7d overdue */
+.fh-due.severity-near{color:var(--app-blue)}          /* in 0-7 days */
+.fh-due.severity-far{color:var(--color-dim)}          /* >7 days out */
+
+/* ---------- DataCard (card with header + body) ---------- */
+.fh-datacard{background:#fff;border:1px solid var(--app-border-strong);border-radius:var(--radius-md);overflow:hidden}
+.fh-datacard-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--app-border)}
+.fh-datacard-head .dc-icn{width:20px;height:20px;stroke-width:2;fill:none;flex-shrink:0}
+.fh-datacard-head .dc-title{font-size:15px;font-weight:700;color:var(--app-strong);margin:0}
+.fh-datacard-head .dc-sub{font-size:12px;color:var(--color-dim);margin-left:auto}
+.fh-datacard-body{padding:0}
+.fh-datacard-body.padded{padding:16px 18px}
+
+/* ---------- Field (label + value) ---------- */
+.fh-field .fh-field-lbl{font-size:11px;color:var(--color-dim);margin-bottom:4px;font-weight:500;letter-spacing:0.02em}
+.fh-field .fh-field-val{font-size:15px;font-weight:700;color:var(--app-strong);font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.fh-field .fh-field-val.primary{color:var(--app-primary)}
+.fh-field .fh-field-val.sm{font-size:14px;font-weight:500}
+.fh-field .fh-field-val .hint{font-size:12px;font-weight:400;color:var(--color-subtle);font-style:italic;margin-left:4px}
+
+/* ---------- Button (canonical) ---------- */
+.fh-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+.fh-btn.primary{background:var(--app-primary);color:#fff}
+.fh-btn.primary:hover{background:#006b6b}
+.fh-btn.secondary{background:#fff;color:var(--app-strong);border-color:var(--app-border-strong)}
+.fh-btn.secondary:hover{border-color:var(--app-primary);color:var(--app-primary)}
+.fh-btn.ghost{background:transparent;color:var(--app-primary)}
+.fh-btn.ghost:hover{background:var(--app-primary-tint)}
+.fh-btn svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none}

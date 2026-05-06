@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Farmhub — Customer Details</title>
+<meta name="viewport" content="width=1440">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./shell.css">
+<link rel="stylesheet" href="./components.css">
+<style>
+/* Customer page-local */
+.cust-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.cust-head .cust-avatar{width:52px;height:52px;border-radius:12px;background:var(--app-primary-tint);color:var(--app-primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0}
+.cust-head .cust-meta h1{margin:0 0 4px;font-size:22px;font-weight:700;color:var(--app-strong);letter-spacing:-0.01em}
+.cust-head .cust-sub{font-size:12px;color:var(--color-dim);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+.tabs-large{display:flex;gap:4px;background:var(--app-surface);padding:4px;border-radius:10px;margin-bottom:18px;width:fit-content}
+.tabs-large .tab{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;color:var(--color-dim);display:flex;align-items:center;gap:6px;cursor:pointer;border:0;background:transparent}
+.tabs-large .tab.on{background:#fff;color:var(--app-strong);box-shadow:0 1px 3px rgba(0,0,0,0.06);font-weight:600}
+.tabs-large .tab svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" data-active="customers"></aside>
+<main>
+  <div class="topbar">
+    <h1>Customer Detail</h1>
+    <span class="pill-date">CUS-2104-DL</span>
+    <div class="topbar-right">
+      <div class="user-chip">
+        <div class="avatar" style="background:#dbeae9;color:#008282">TH</div>
+        <div class="u-meta">
+          <div class="u-name">Trần Hoàng</div>
+          <div class="u-role">AM · Dak Lak Hub</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <header class="fh-page-header">
+      <div class="cust-head" style="margin-bottom:0">
+        <div class="cust-avatar">CP</div>
+        <div class="cust-meta">
+          <h1>Công ty TNHH Cà Phê Tây Nguyên</h1>
+          <div class="cust-sub">
+            <span style="color:var(--app-strong);font-weight:600">Agribusiness</span>
+            <span>Tax ID: 0301-445-882</span>
+            <span>Reg: 14/06/2019</span>
+            <span class="fh-chip tone-success no-dot" style="padding:3px 10px;font-size:10px">Onboarded</span>
+          </div>
+        </div>
+      </div>
+      <div class="phh-actions">
+        <button class="fh-btn secondary">
+          <svg viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          Edit
+        </button>
+        <button class="fh-btn primary">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Sales Order
+        </button>
+      </div>
+    </header>
+
+    <div class="tabs-large">
+      <button class="tab on">Overview</button>
+      <button class="tab"><svg viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Detail</button>
+      <button class="tab"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Sales Order</button>
+      <button class="tab"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Payment</button>
+    </div>
+
+    <!-- Credit summary: top row -->
+    <div class="fh-metric-row cols-5" style="margin-bottom:10px">
+      <div class="fh-metric"><div class="m-lbl">Credit Amount</div><div class="m-val">3,500,000,000 <span class="ccy">VND</span></div></div>
+      <div class="fh-metric tone-primary"><div class="m-lbl">Credit Available</div><div class="m-val">890,000,000 <span class="ccy">VND</span></div></div>
+      <div class="fh-metric"><div class="m-lbl">Fund Utilization</div><div class="m-val">74.6%</div></div>
+      <div class="fh-metric"><div class="m-lbl">Remaining Disburs.</div><div class="m-val">420,000,000 <span class="ccy">VND</span></div></div>
+      <div class="fh-metric"><div class="m-lbl">Remaining Repay.</div><div class="m-val">2,612,000,000 <span class="ccy">VND</span></div></div>
+    </div>
+
+    <div class="fh-metric-row cols-5" style="margin-bottom:18px">
+      <div class="fh-metric"><div class="m-lbl">Outstanding</div><div class="m-val">2,610,000,000 <span class="ccy">VND</span></div></div>
+      <div class="fh-metric tone-danger"><div class="m-lbl">Overdue</div><div class="m-val">318,400,000 <span class="ccy">VND</span></div></div>
+      <div class="fh-metric tone-warning"><div class="m-lbl">Due in 0-14 days</div><div class="m-val">620,000,000 <span class="ccy">VND</span></div></div>
+      <div class="fh-metric tone-muted"><div class="m-lbl">Due in 15-30 days</div><div class="m-val">891,000,000 <span class="ccy">VND</span></div></div>
+      <div class="fh-metric tone-muted"><div class="m-lbl">Due after 30 days</div><div class="m-val">780,600,000 <span class="ccy">VND</span></div></div>
+    </div>
+
+    <!-- Collection history -->
+    <div class="fh-datacard">
+      <div class="fh-datacard-head">
+        <svg class="dc-icn" viewBox="0 0 24 24" style="stroke:var(--app-red)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <h3 class="dc-title">Collection History</h3>
+        <span class="dc-sub">5 cases · 2 open</span>
+      </div>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Created — Closed</th>
+            <th>Type</th>
+            <th>Difficulty</th>
+            <th class="num">Activity</th>
+            <th class="num">Max Aging</th>
+            <th>QAC Person</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row">
+            <td><span class="fh-chip tone-info">Open</span></td>
+            <td>18/03/2026 — N/A</td>
+            <td><span class="fh-chip tone-danger">Overdue</span></td>
+            <td><span class="fh-chip tone-warning">Medium</span></td>
+            <td class="num bold" style="color:var(--app-primary)">7</td>
+            <td class="num bold">33d</td>
+            <td>Lê Hoàng Anh</td>
+          </tr>
+          <tr class="row">
+            <td><span class="fh-chip tone-info">Open</span></td>
+            <td>02/02/2026 — N/A</td>
+            <td><span class="fh-chip tone-warning">Upcoming</span></td>
+            <td><span class="fh-chip tone-success">Soft</span></td>
+            <td class="num bold" style="color:var(--app-primary)">3</td>
+            <td class="num bold">9d</td>
+            <td>Lê Hoàng Anh</td>
+          </tr>
+          <tr class="row">
+            <td><span class="fh-chip tone-success">Closed</span></td>
+            <td>12/12/2025 — 28/01/2026</td>
+            <td><span class="fh-chip tone-success">Paid</span></td>
+            <td><span class="fh-chip tone-warning">Medium</span></td>
+            <td class="num bold" style="color:var(--app-primary)">12</td>
+            <td class="num bold">47d</td>
+            <td>Phạm Quỳnh Mai</td>
+          </tr>
+          <tr class="row">
+            <td><span class="fh-chip tone-success">Closed</span></td>
+            <td>04/10/2025 — 15/11/2025</td>
+            <td><span class="fh-chip tone-success">Paid</span></td>
+            <td><span class="fh-chip tone-success">Soft</span></td>
+            <td class="num bold" style="color:var(--app-primary)">5</td>
+            <td class="num bold">14d</td>
+            <td>Phạm Quỳnh Mai</td>
+          </tr>
+          <tr class="row">
+            <td><span class="fh-chip tone-success">Closed</span></td>
+            <td>22/07/2025 — 04/09/2025</td>
+            <td><span class="fh-chip tone-success">Paid</span></td>
+            <td><span class="fh-chip tone-danger">Hard</span></td>
+            <td class="num bold" style="color:var(--app-primary)">18</td>
+            <td class="num bold">62d</td>
+            <td>Lê Hoàng Anh</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</div>
+<script src="./shell.js"></script>
+</body>
+</html>

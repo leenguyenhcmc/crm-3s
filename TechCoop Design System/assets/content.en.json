@@ -1,0 +1,752 @@
+{
+  "header": {
+    "navLinks": [
+      {
+        "name": "What You Get",
+        "href": "#reliability"
+      },
+      {
+        "name": "How It Works",
+        "href": "#how-it-works"
+      },
+      {
+        "name": "Technology",
+        "href": "#technology"
+      },
+      {
+        "name": "Partners",
+        "href": "#partners"
+      },
+      {
+        "name": "About",
+        "href": "#about"
+      },
+      {
+        "name": "Contact",
+        "href": "#contact",
+        "desktopOnly": true
+      }
+    ],
+    "cta": "Get Started"
+  },
+  "hero": {
+    "tags": [
+      "Sourcing",
+      "Trade Credit",
+      "Logistics"
+    ],
+    "title": "Secured Supply.<br /><span class=\"text-transparent bg-clip-text bg-gradient-to-r from-teal-200 to-white\">Zero Surprises.</span>",
+    "subtitle": "We validate producers, manage execution, and align liquidity so your shipments always arrive on time and to specification.",
+    "ctaButton": "Inquire Now",
+    "metrics": [
+      {
+        "val": "60+",
+        "label": "Crops and Products"
+      },
+      {
+        "val": "18+",
+        "label": "Active Markets"
+      },
+      {
+        "val": "1000+",
+        "label": "Verified Suppliers"
+      }
+    ],
+    "carousel": [
+      {
+        "id": "diversified",
+        "title": "Validated Supplier Network",
+        "desc": "1,000+ vetted suppliers across ASEAN+. One network you can rely on.",
+        "icon": "Layers",
+        "color": "text-blue-200",
+        "bg": "bg-white/10",
+        "border": "border-blue-200/50"
+      },
+      {
+        "id": "execution",
+        "title": "Automatic Backup",
+        "desc": "Supplier substitution activated automatically if a shortfall develops. Your orders stay covered.",
+        "icon": "ShieldCheck",
+        "color": "text-emerald-200",
+        "bg": "bg-white/10",
+        "border": "border-emerald-200/50"
+      },
+      {
+        "id": "capacity",
+        "title": "Guaranteed Supply",
+        "desc": "High-volume or specialty orders. Consistent delivery across both.",
+        "icon": "Zap",
+        "color": "text-amber-200",
+        "bg": "bg-white/10",
+        "border": "border-amber-200/50"
+      },
+      {
+        "id": "access",
+        "title": "Door-to-Door Visibility",
+        "desc": "Real-time tracking from origin to destination. Documents managed. Disputes handled.",
+        "icon": "Globe",
+        "color": "text-blue-200",
+        "bg": "bg-white/10",
+        "border": "border-blue-200/50"
+      },
+      {
+        "id": "esg",
+        "title": "Traceable Quality",
+        "desc": "Full traceability from farm to factory. ESG data available on request.",
+        "icon": "Database",
+        "color": "text-teal-200",
+        "bg": "bg-white/10",
+        "border": "border-teal-200/50"
+      }
+    ]
+  },
+  "products": {
+    "title": "What TechCoop Sources",
+    "description": "Agricultural commodities sourced and delivered under full execution oversight.",
+    "items": [
+      {
+        "name": "Cashew",
+        "icon": "cashew"
+      },
+      {
+        "name": "Mango",
+        "icon": "mango"
+      },
+      {
+        "name": "Durian",
+        "icon": "durian"
+      },
+      {
+        "name": "Coffee",
+        "icon": "coffee"
+      },
+      {
+        "name": "Coconut",
+        "icon": "coconut"
+      },
+      {
+        "name": "Cassava",
+        "icon": "cassava"
+      },
+      {
+        "name": "Dragon Fruit",
+        "icon": "dragon-fruit"
+      },
+      {
+        "name": "Pineapple",
+        "icon": "pineapple"
+      },
+      {
+        "name": "Passion Fruit",
+        "icon": "passion-fruit"
+      },
+      {
+        "name": "Seafood",
+        "icon": "fish"
+      },
+      {
+        "name": "Vegetables",
+        "icon": "vegetables"
+      },
+      {
+        "name": "Lotus",
+        "icon": "lotus"
+      },
+      {
+        "name": "Chili",
+        "icon": "chili"
+      },
+      {
+        "name": "Pepper",
+        "icon": "peppercorn"
+      },
+      {
+        "name": "Banana",
+        "icon": "banana"
+      },
+      {
+        "name": "Cinnamon",
+        "icon": "cinnamon"
+      }
+    ]
+  },
+  "reliability": {
+    "tag": "What You Get",
+    "title": "Reliable By Design",
+    "description": "One team managing your supply chain end-to-end. Validated suppliers. Contingency orders. Payments settled on time.",
+    "values": [
+      {
+        "id": "validation",
+        "title": "Supplier Validation",
+        "subtitle": "",
+        "description": "Every supplier assessed before any contract is signed. Financial standing, physical capacity, delivery record reviewed in one place. Nothing proceeds until all three are confirmed.",
+        "icon": "SearchCheck",
+        "color": "bg-blue-50 text-blue-600",
+        "features": [
+          "On-site Operations Assessment",
+          "Proprietary Credit Underwriting",
+          "Network Standing"
+        ]
+      },
+      {
+        "id": "risk",
+        "title": "Delivery and Quality Assurance",
+        "subtitle": "",
+        "description": "Per-order quality checks and delivery scoring. A live score tracks whether each order will arrive on time and in full. Pre-shipment inspection confirms goods meet specification before they leave origin.",
+        "icon": "Activity",
+        "color": "bg-teal-50 text-teal-600",
+        "features": [
+          "Per-Order OTIF Scoring",
+          "Pre-Shipment Inspection",
+          "Configurable Alert Thresholds"
+        ]
+      },
+      {
+        "id": "pricing",
+        "title": "Transparent Pricing",
+        "subtitle": "",
+        "description": "One clear fee structure. No hidden margins mid-season. Buyers know exactly what they pay before signing.",
+        "icon": "BarChart3",
+        "color": "bg-indigo-50 text-indigo-600",
+        "features": [
+          "Simple Volume-Based Fee",
+          "No Hidden Margins",
+          "Annual Rate Options"
+        ]
+      },
+      {
+        "id": "liquidity",
+        "title": "Liquidity Management",
+        "subtitle": "",
+        "description": "Suppliers get paid on time. Buyers keep favorable terms. Working capital support available throughout the season. No waiting months on receivables.",
+        "icon": "Wallet",
+        "color": "bg-emerald-50 text-emerald-600",
+        "features": [
+          "Flexible Payment Terms",
+          "Working Capital Support",
+          "Predictable Cash Flow"
+        ]
+      }
+    ]
+  },
+  "howItWorks": {
+    "tag": "How It Works",
+    "title": "One Contact. No Surprises.",
+    "description": "You have one contact managing your entire sourcing operation. No chasing fragmented suppliers. No gaps in coverage. No surprises.",
+    "pillars": [
+      {
+        "id": "validation",
+        "title": "Our Experience Shared With You",
+        "subtitle": "Financial, Physical, and Delivery",
+        "desc": "We don't just assess suppliers, we actively trade with them. Every supplier is evaluated on financial standing, physical capacity, and delivery records before any contract is signed. You source from a validated network.",
+        "icon": "SearchCheck",
+        "color": "#008181",
+        "metrics": [
+          {
+            "label": "Financial Integrity"
+          },
+          {
+            "label": "Operational Capacity"
+          },
+          {
+            "label": "Delivery Records"
+          },
+          {
+            "label": "Validated Orders History"
+          }
+        ]
+      },
+      {
+        "id": "aggregation",
+        "title": "Your Orders Stay Covered",
+        "subtitle": "Automatic Backup, No Interruptions",
+        "desc": "If a primary source develops a shortfall, an alternate from a pre-approved list is activated automatically. Your order volume is covered.",
+        "icon": "GitMerge",
+        "color": "#0D9488",
+        "metrics": [
+          {
+            "label": "Automatic Activation"
+          },
+          {
+            "label": "Volume Protected"
+          },
+          {
+            "label": "No Interruptions"
+          }
+        ]
+      },
+      {
+        "id": "services",
+        "title": "Visibility and Resolution, Door to Door",
+        "subtitle": "Live Tracking, Documents, and Claims",
+        "desc": "Every tracked order has a live delivery score from origin to destination. All documentation managed by TechCoop. Any discrepancies in quality, quantity, or paperwork are resolved on your behalf.",
+        "icon": "Briefcase",
+        "color": "#0F766E",
+        "metrics": [
+          {
+            "label": "Live OTIF Score"
+          },
+          {
+            "label": "Lot-Level Tracking"
+          },
+          {
+            "label": "Disputes Resolved"
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "tag": "The Ecosystem",
+    "title": "Our Partners",
+    "description": "Backed by development finance institutions, private credit networks, and regional banking partners.",
+    "section1": "Investors",
+    "section2": "Banking & Private Credit Network",
+    "investors": [
+      {
+        "name": "TNB Aura",
+        "domain": "tnbaura.vc",
+        "countryCode": "SG",
+        "logo": "investors/tnbaura.jpeg",
+        "url": "https://www.tnbaura.vc"
+      },
+      {
+        "name": "AVV",
+        "domain": "avv.vc",
+        "countryCode": "VN/US",
+        "logo": "investors/avv.jpeg",
+        "url": "https://www.avv.co"
+      },
+      {
+        "name": "FMO",
+        "domain": "fmo.nl",
+        "countryCode": "NL",
+        "logo": "investors/fmo.jpeg",
+        "url": "https://www.fmo.nl"
+      },
+      {
+        "name": "BlueOrchard",
+        "domain": "blueorchard.com",
+        "countryCode": "GB",
+        "logo": "investors/blueorchard.jpeg",
+        "url": "https://www.blueorchard.com"
+      },
+      {
+        "name": "SMBC Asia Rising Fund",
+        "domain": "smbc.co.jp",
+        "countryCode": "JP",
+        "logo": "investors/smbc.jpeg",
+        "url": "https://smbc-asiarising.vc/"
+      },
+      {
+        "name": "AppWorks",
+        "domain": "appworks.tw",
+        "countryCode": "TW",
+        "logo": "investors/appworks.jpeg",
+        "url": "https://appworks.tw"
+      },
+      {
+        "name": "Mandala",
+        "domain": "mandalacapital.sg",
+        "countryCode": "SG",
+        "logo": "investors/mandala.jpeg",
+        "url": "https://www.mandala-capital.com"
+      },
+      {
+        "name": "Ethos Fund",
+        "domain": "ethosfund.vn",
+        "countryCode": "US",
+        "logo": "investors/ethos.jpeg",
+        "url": "https://www.ethosfund.vc/"
+      },
+      {
+        "name": "Capria",
+        "domain": "capria.vc",
+        "countryCode": "US",
+        "logo": "investors/capria.jpeg",
+        "url": "https://capria.vc/"
+      },
+      {
+        "name": "MYSC",
+        "domain": "mysc.co.kr",
+        "countryCode": "KR",
+        "logo": "investors/mysc.jpeg",
+        "url": "https://www.mysc.co.kr"
+      }
+    ],
+    "networkPartners": [
+      {
+        "name": "MB Bank",
+        "domain": "mbbank.com.vn",
+        "type": "bank",
+        "logo": "network/mbbank.jpeg",
+        "url": "https://www.mbbank.com.vn"
+      },
+      {
+        "name": "VPBank",
+        "domain": "vpbank.com.vn",
+        "type": "bank",
+        "logo": "network/vpbank.jpeg",
+        "url": "https://www.vpbank.com.vn"
+      },
+      {
+        "name": "BIDV",
+        "domain": "bidv.com.vn",
+        "type": "bank",
+        "logo": "network/bidvbank.jpeg",
+        "url": "https://www.bidv.com.vn"
+      },
+      {
+        "name": "HDBank",
+        "domain": "hdbank.com.vn",
+        "type": "bank",
+        "logo": "network/hdbank.webp",
+        "url": "https://www.hdbank.com.vn"
+      },
+      {
+        "name": "Standard Chartered",
+        "domain": "sc.com",
+        "type": "bank",
+        "logo": "network/standardchartered.jpeg",
+        "url": "https://www.sc.com/vn"
+      },
+      {
+        "name": "HSBC",
+        "domain": "hsbc.com.vn",
+        "type": "bank",
+        "logo": "network/hsbc.jpeg",
+        "url": "https://www.hsbc.com.vn"
+      },
+      {
+        "name": "Symbiotics",
+        "domain": "symbioticsgroup.com",
+        "type": "credit",
+        "logo": "network/symbiotics.jpeg",
+        "url": "https://www.symbioticsgroup.com"
+      },
+      {
+        "name": "SDAX",
+        "domain": "sdax.co",
+        "type": "credit",
+        "logo": "network/sdax.jpeg",
+        "url": "https://www.sdax.co"
+      }
+    ]
+  },
+  "impact": {
+    "tag": "Our Impact",
+    "title": "Measurable ESG Impact",
+    "description": "Success defined by tangible improvement in livelihoods and environmental resilience",
+    "metrics": [
+      {
+        "label": "Farmers Connected",
+        "value": "15,000+",
+        "desc": "Smallholders digitized & financed",
+        "icon": "Users",
+        "color": "text-blue-300"
+      },
+      {
+        "label": "Female Founders",
+        "value": "45%",
+        "desc": "Holding cooperative leadership roles",
+        "icon": "Heart",
+        "color": "text-pink-300"
+      },
+      {
+        "label": "Energy Reduction",
+        "value": "-30%",
+        "desc": "Vs. traditional processing methods",
+        "icon": "Zap",
+        "color": "text-yellow-300"
+      },
+      {
+        "label": "Carbon Credits",
+        "value": "250k",
+        "desc": "Tonnes of CO2e sequestered",
+        "icon": "Leaf",
+        "color": "text-green-300"
+      }
+    ]
+  },
+  "caseStudies": {
+    "tag": "Success Stories",
+    "title": "Proven Results",
+    "description": "Transforming agriculture across the region, one cooperative at a time",
+    "cases": [
+      {
+        "company": "EVF Bananas",
+        "category": "Supply Chain Transparency",
+        "title": "Unlocking $1M+ USD in Exports",
+        "desc": "Implemented traceability to meet Japanese quality standards, reducing rejection rates by 90%.",
+        "image": "stories/evf.webp"
+      },
+      {
+        "company": "CHY Trading",
+        "category": "Operational Excellence",
+        "title": "Procurement Transformation",
+        "desc": "Moving from simple accounting services to full procurement operations, increasing margin by 12%.",
+        "image": "stories/ninh-than.webp"
+      },
+      {
+        "company": "Thien Phat Rice",
+        "category": "Succession & Education",
+        "title": "Empowering Next-Gen",
+        "desc": "Supporting second-generation operators through scholarships and customized education roadmaps.",
+        "image": "stories/thien-phat.jpg"
+      }
+    ],
+    "readCaseStudy": "Read Case Study"
+  },
+  "team": {
+    "tag": "Leadership",
+    "title": "Built By Operators",
+    "description": "Direct experience in agricultural sourcing, logistics, and technology across Southeast Asia.",
+    "members": [
+      {
+        "name": "Hao Diep",
+        "role": "Group Chief Executive Officer & Co-founder",
+        "image": "teams/hao.webp",
+        "linkedin": "https://www.linkedin.com/in/hao-diep-86962b256/"
+      },
+      {
+        "name": "Tuan Nguyen",
+        "role": "Vietnam Country Head & Co-founder",
+        "image": "teams/tuan.webp",
+        "linkedin": "https://www.linkedin.com/in/nmtuan502/"
+      },
+      {
+        "name": "Ryan Galloway",
+        "role": "Chief Growth Officer & Co-founder",
+        "image": "teams/ryan.webp",
+        "linkedin": "https://www.linkedin.com/in/ryan-g-b1572b7/"
+      },
+      {
+        "name": "Shubhadeep Ghosh",
+        "role": "Head of Strategy",
+        "image": "teams/shub.webp",
+        "linkedin": "https://www.linkedin.com/in/shubhadeepghosh/"
+      },
+      {
+        "name": "Thai Nguyen",
+        "role": "Head of Product & Technology",
+        "image": "teams/thai-nguyen.webp",
+        "linkedin": "https://www.linkedin.com/in/thaingnguyen/"
+      },
+      {
+        "name": "Tam Nguyen",
+        "role": "Head of Global Market",
+        "image": "teams/tam-nguyen.webp",
+        "linkedin": "https://www.linkedin.com/in/tam-nguyen-a82627b/"
+      },
+      {
+        "name": "Thanh Nguyen",
+        "role": "Head of Global Trade",
+        "image": "teams/thanh-nguyen.webp",
+        "linkedin": "https://www.linkedin.com/in/thanh-nguyen-ngoc-633147b1/"
+      },
+      {
+        "name": "Chau Le",
+        "role": "Head of Global Operations",
+        "image": "teams/chau-le.webp",
+        "linkedin": "https://www.linkedin.com/in/ch%C3%A2u-l%C3%AA-b5b21ab9/"
+      },
+      {
+        "name": "Chau Hoang",
+        "role": "Head of Global Finance",
+        "image": "teams/chau-hoang.webp"
+      },
+      {
+        "name": "Loc Phan",
+        "role": "Head of Risk & Compliance",
+        "image": "teams/loc-phan.webp",
+        "linkedin": "https://www.linkedin.com/in/phanduyloc2508/"
+      },
+      {
+        "name": "Thien Nguyen",
+        "role": "Head of Business",
+        "image": "teams/thien-nguyen.webp"
+      },
+      {
+        "name": "Minh Le",
+        "role": "Head of Vietnam Operations",
+        "image": "teams/minh-le.webp",
+        "linkedin": "https://www.linkedin.com/in/minh-le-2342926b/"
+      },
+      {
+        "name": "Hau Nguyen",
+        "role": "Head of Supply Chain",
+        "image": "teams/hau-nguyen.webp",
+        "linkedin": "https://www.linkedin.com/in/nguyenduchau1975/"
+      },
+      {
+        "name": "Thanh Vuong",
+        "role": "Head of Vietnam Finance",
+        "image": "teams/thanh-vuong.webp",
+        "linkedin": "https://www.linkedin.com/in/thanh-vuong100/"
+      },
+      {
+        "name": "Quang Anh Hoang",
+        "role": "Head of Engineering Platform",
+        "image": "teams/quang-anh-hoang.webp",
+        "linkedin": "https://www.linkedin.com/in/quang-anh-qa-hoang/"
+      }
+    ]
+  },
+  "contact": {
+    "tag": "Let's Connect",
+    "title": "Ready to Talk",
+    "description": "Buyers and suppliers who want to discuss sourcing arrangements can reach out directly.",
+    "info": {
+      "headquarters": {
+        "label": "Headquarters",
+        "value": "68 Circular Road, #02-01, Singapore 049422",
+        "mapUrl": "https://maps.app.goo.gl/KcgBHTwRq5z5gdCa6"
+      },
+      "general": {
+        "label": "Inquiries",
+        "value": "contact@techcoop.com"
+      }
+    },
+    "form": {
+      "title": "Send a Message",
+      "email": "Work Email",
+      "message": "Tell us about your needs",
+      "submit": "Send Message",
+      "placeholders": {
+        "email": "your.email@company.com",
+        "message": "I'm interested in learning more about..."
+      }
+    }
+  },
+  "techHub": {
+    "tag": "The Technology",
+    "title": "Smart Infrastructure",
+    "subtitle": "Built on a unified data platform. Real-time tracking, proactive alerts, and complete records from a single system.",
+    "flowNodes": [
+      {
+        "id": "farm",
+        "label": "Farm",
+        "icon": "MapPin"
+      },
+      {
+        "id": "processing",
+        "label": "Factory",
+        "icon": "Factory"
+      },
+      {
+        "id": "logistics",
+        "label": "Logistics",
+        "icon": "Truck"
+      },
+      {
+        "id": "destination",
+        "label": "Destination",
+        "icon": "Globe"
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "visibility",
+        "title": "Real-Time Shipment Visibility",
+        "subtitle": "Origin to Destination, Always On",
+        "description": "Live tracking from farm to destination. Provenance records at origin. Lot-level traceability where available. You see what your buyer sees.",
+        "icon": "QrCode",
+        "metrics": [
+          {
+            "label": "Live Updates"
+          },
+          {
+            "label": "Lot-Level Where Available"
+          }
+        ]
+      },
+      {
+        "id": "detection",
+        "title": "Smart, Personalized Shortfall Detection",
+        "subtitle": "Early Warning, Automatic Response",
+        "description": "OTIF scores updated per order. When a shortfall is developing, your detection profile is matched and an alert is triggered automatically before the gap becomes a problem.",
+        "icon": "Activity",
+        "metrics": [
+          {
+            "label": "Early Warning"
+          },
+          {
+            "label": "Automatic Escalation"
+          }
+        ]
+      },
+      {
+        "id": "platform",
+        "title": "A Unified Data Platform",
+        "subtitle": "One View Across Your Entire Supply Network",
+        "description": "TechCoop aggregates data across hundreds of suppliers and thousands of transactions. Every order, every score, every record in one place. Compliance reporting, ESG packages, and audit trails generated from the same system.",
+        "icon": "Database",
+        "metrics": [
+          {
+            "label": "Aggregated Network Data"
+          },
+          {
+            "label": "Audit Trail"
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "companyName": "TechCoop",
+    "tagline": "Agricultural commodity sourcing with full execution oversight from contract to delivery.",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/company/techcoop.vn",
+      "facebook": "https://web.facebook.com/profile.php?id=61578976410909"
+    },
+    "links": {
+      "platform": {
+        "title": "Solutions",
+        "items": [
+          {
+            "label": "What You Get",
+            "href": "#reliability"
+          },
+          {
+            "label": "How It Works",
+            "href": "#how-it-works"
+          },
+          {
+            "label": "Technology",
+            "href": "#technology"
+          }
+        ]
+      },
+      "company": {
+        "title": "Company",
+        "items": [
+          {
+            "label": "About",
+            "href": "#about"
+          },
+          {
+            "label": "Partners",
+            "href": "#partners"
+          },
+          {
+            "label": "Contact",
+            "href": "#contact"
+          },
+          {
+            "label": "Privacy Policy",
+            "href": "/privacy-policy"
+          },
+          {
+            "label": "Terms & Conditions",
+            "href": "/terms-and-conditions"
+          },
+          {
+            "label": "News",
+            "href": "/news"
+          }
+        ]
+      }
+    },
+    "copyright": "© {year} TechCoop Platforms Pte Ltd. All rights reserved."
+  }
+}

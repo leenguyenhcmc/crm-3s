@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Farmhub — Individual Dashboard</title>
+<meta name="viewport" content="width=1440">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./shell.css">
+</head>
+<body>
+<div class="layout">
+
+<!-- Sidebar -->
+<aside class="sidebar" data-active="dashboard"></aside>
+
+<!-- Main -->
+<main>
+  <div class="topbar">
+    <h1>Dashboard</h1>
+    <span class="pill-date">MAR 2026</span>
+    <div class="tabs">
+      <button>Today's Activity</button>
+      <button class="on">Overview</button>
+    </div>
+    <div class="topbar-right">
+      <div class="user-chip">
+        <div class="avatar" style="background:#dbeae9;color:#008282">TH</div>
+        <div class="u-meta">
+          <div class="u-name">Trần Hoàng</div>
+          <div class="u-role">AM · Dak Lak Hub</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- Top row: Revenue (hero) + Pipeline -->
+    <div class="grid2">
+      <!-- Revenue hero -->
+      <section class="col">
+        <div class="section-title revenue">
+          <span class="bar"></span><h2>Revenue</h2>
+        </div>
+
+        <article class="revenue-hero">
+          <div class="r-head">Actual Revenue</div>
+          <div class="r-money">
+            <span class="amt">18,420,000,000</span>
+            <span class="ccy">VND</span>
+          </div>
+          <div class="r-sub">vs. Plan 24,000,000,000 VND</div>
+          <div class="r-sub">GM 12.8%</div>
+
+          <div class="progress-row">
+            <span class="prog-lbl">Progress (76.8%)</span>
+            <span class="prog-gap">Gap (-5,580,000,000 VND)</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:76.8%"></div></div>
+        </article>
+
+        <article class="card uninv">
+          <div class="uninv-head">
+            <span class="lbl">Uninvoiced Amount</span>
+            <svg viewBox="0 0 24 24" class="info"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </div>
+          <div class="uninv-money">
+            <span class="amt">3,120,000,000</span>
+            <span class="ccy">VND</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Pipeline -->
+      <section class="col">
+        <div class="section-title pipeline">
+          <span class="bar"></span><h2>Pipeline Management</h2>
+        </div>
+
+        <article class="card pipe-card">
+          <div class="pipe-head">
+            <div class="pipe-title">Existing Customers</div>
+            <div class="pipe-total"><span>42</span><span class="sub">total</span></div>
+          </div>
+          <div class="pipe-grid">
+            <div><div class="lbl">On-boarding</div><div class="val">6</div></div>
+            <div><div class="lbl">New</div><div class="val">4</div></div>
+            <div><div class="lbl">Outstanding</div><div class="val teal">28</div></div>
+            <div><div class="lbl">No outstanding</div><div class="val">14</div></div>
+          </div>
+        </article>
+
+        <article class="card pipe-card danger-card">
+          <div class="pipe-head">
+            <div class="pipe-title danger">Overdue Customer</div>
+            <div class="pipe-total"><span>9</span><span class="sub">total</span></div>
+          </div>
+          <div class="pipe-grid">
+            <div><div class="lbl">1-10 days</div><div class="val">3</div></div>
+            <div><div class="lbl">11-30 days</div><div class="val">4</div></div>
+            <div><div class="lbl">31-60 days</div><div class="val">1</div></div>
+            <div><div class="lbl">60+ days</div><div class="val">1</div></div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- Debt section -->
+    <div class="section-title debt">
+      <span class="bar"></span><h2>Debt Management</h2>
+    </div>
+
+    <div class="metrics-row">
+      <div class="metric"><div class="lbl">Outstanding</div><div class="val">8,942,500,000 <span class="ccy">VND</span></div></div>
+      <div class="metric"><div class="lbl">Remaining Disbursement</div><div class="val">2,180,000,000 <span class="ccy">VND</span></div></div>
+    </div>
+
+    <div class="debt-body">
+      <div class="debt-col">
+        <div class="metric danger"><div class="lbl">Overdue</div><div class="val">1,245,000,000 <span class="ccy">VND</span></div></div>
+        <div class="metric warning"><div class="lbl">Due in 0-14 days</div><div class="val">2,840,000,000 <span class="ccy">VND</span></div></div>
+        <div class="metric primary"><div class="lbl">Due in 15-30 days</div><div class="val">3,210,000,000 <span class="ccy">VND</span></div></div>
+      </div>
+
+      <div class="debt-col">
+        <div class="card chart-card">
+          <div class="chart-head">DPD Chart</div>
+          <div class="chart-body">
+            <!-- Donut -->
+            <svg class="donut" width="200" height="200" viewBox="0 0 42 42">
+              <circle cx="21" cy="21" r="15.9" fill="#fff" stroke="#f5f5f4" stroke-width="6"/>
+              <!-- segments: overdue 13.9%, due0-14 31.8%, due15-30 35.9%, due30+ 18.4% -->
+              <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#e30000" stroke-width="6" stroke-dasharray="13.9 86.1" stroke-dashoffset="25" transform="rotate(-90 21 21)"/>
+              <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#ff8d28" stroke-width="6" stroke-dasharray="31.8 68.2" stroke-dashoffset="11.1" transform="rotate(-90 21 21)"/>
+              <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#008282" stroke-width="6" stroke-dasharray="35.9 64.1" stroke-dashoffset="-20.7" transform="rotate(-90 21 21)"/>
+              <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#d6d3d1" stroke-width="6" stroke-dasharray="18.4 81.6" stroke-dashoffset="-56.6" transform="rotate(-90 21 21)"/>
+            </svg>
+            <ul class="chart-legend">
+              <li><span class="sw red"></span>Overdue <em>13.9%</em></li>
+              <li><span class="sw orange"></span>Due in 0-14 days <em>31.8%</em></li>
+              <li><span class="sw teal"></span>Due in 15-30 days <em>35.9%</em></li>
+              <li><span class="sw gray"></span>Due after 30 days <em>18.4%</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics-row">
+      <div class="metric"><div class="lbl">Overdue Rate</div><div class="val">4.2%</div></div>
+      <div class="metric"><div class="lbl">DPD Rate</div><div class="val">1.8%</div></div>
+    </div>
+
+    <!-- Priority customers -->
+    <div class="section-title priority">
+      <span class="bar"></span><h2>Priority Customer</h2>
+    </div>
+
+    <div class="card table-card">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th class="num">Remaining Disburs.</th>
+            <th class="num">Due in 30 days</th>
+            <th class="num">Gap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row">
+            <td><span class="pill crop cashew"></span>HTX Điều Bình Phước</td>
+            <td class="num mono">1,420,000,000</td>
+            <td class="num mono">980,000,000</td>
+            <td class="num mono bold">440,000,000 <svg class="arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg></td>
+          </tr>
+          <tr class="row">
+            <td><span class="pill crop coffee"></span>Công ty TNHH Cà Phê Tây Nguyên</td>
+            <td class="num mono">2,100,000,000</td>
+            <td class="num mono">1,720,000,000</td>
+            <td class="num mono bold">380,000,000 <svg class="arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg></td>
+          </tr>
+          <tr class="row">
+            <td><span class="pill crop durian"></span>Nguyễn Văn Tùng — Durian Đắk Lắk</td>
+            <td class="num mono">890,000,000</td>
+            <td class="num mono">690,000,000</td>
+            <td class="num mono bold">200,000,000 <svg class="arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg></td>
+          </tr>
+          <tr class="row">
+            <td><span class="pill crop mango"></span>HTX Xoài Cao Lãnh</td>
+            <td class="num mono">560,000,000</td>
+            <td class="num mono">420,000,000</td>
+            <td class="num mono bold">140,000,000 <svg class="arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg></td>
+          </tr>
+          <tr class="row">
+            <td><span class="pill crop pepper"></span>Công ty Hồ Tiêu Chư Sê</td>
+            <td class="num mono">1,120,000,000</td>
+            <td class="num mono">1,020,000,000</td>
+            <td class="num mono bold">100,000,000 <svg class="arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</main>
+</div>
+<script src="./shell.js"></script>
+</body>
+</html>

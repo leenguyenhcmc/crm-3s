@@ -1,0 +1,108 @@
+/* TechCoop Design System — Colors & Type
+   Source of truth: Techcoop-vn/techcoop-website → packages/web/src/styles/global.css
+   Fonts: Lato (body) + Raleway (display) — sourced from Google Fonts.
+   NB: Use this file for MARKETING surfaces. Product surfaces (Farmhub, etc.)
+       use Inter and the expanded app token set — see ui_kits/farmhub/tokens.css. */
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Raleway:wght@600;700;800&display=swap');
+
+:root {
+  /* ── Brand Colors ─────────────────────────────────────────────────── */
+  --color-brand-primary:      #008282;   /* Teal — primary CTA, links */
+  --color-brand-primary-dark: #006B6B;   /* Hover / deeper teal */
+  --color-brand-primary-deep: #033a3a;   /* Hero background, footer-like dark */
+  --color-brand-accent:       #2dd4bf;   /* Cyan highlight, dot accents */
+
+  /* ── Surfaces & Neutrals (Stone palette) ──────────────────────────── */
+  --color-brand-surface:       #F5F5F4;  /* Page bg */
+  --color-brand-surface-dark:  #1C1917;  /* Footer, dark sections */
+  --color-brand-border:        #E7E5E4;
+  --color-brand-text-heading:  #1C1917;
+  --color-brand-text-body:     #44403C;
+  --color-white:               #FFFFFF;
+
+  /* ── Semantic (prose) ─────────────────────────────────────────────── */
+  --color-prose-heading:      #1C1917;
+  --color-prose-body:         #44403C;
+  --color-prose-links:        #008282;
+  --color-prose-quote-border: #008282;
+  --color-prose-code:         #006B6B;
+  --color-prose-pre-bg:       #1C1917;
+
+  /* ── Typography ───────────────────────────────────────────────────── */
+  --font-sans:    'Lato', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Raleway', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* ── Radii ────────────────────────────────────────────────────────── */
+  --radius-brand-sm:  0.75rem;   /* 12px  — small cards, icon tiles */
+  --radius-brand:     1rem;      /* 16px  — default buttons/tiles */
+  --radius-brand-lg:  1.5rem;    /* 24px  — cards */
+  --radius-brand-xl:  2rem;      /* 32px  — hero/carousel shell */
+  --radius-brand-2xl: 2.5rem;    /* 40px  — large containers */
+
+  /* ── Shadows ──────────────────────────────────────────────────────── */
+  --shadow-brand-subtle: 0 2px 10px rgba(0,0,0,0.02);
+  --shadow-brand-accent: 0 10px 15px -3px rgba(0,130,130,0.10),
+                         0 4px 6px -4px rgba(0,130,130,0.10);
+  --shadow-brand-heavy:  0 20px 40px rgba(0,130,130,0.08);
+
+  /* ── Motion ───────────────────────────────────────────────────────── */
+  --ease-brand:          cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-brand-fast:   300ms;
+  --animate-brand-normal: 500ms;
+  --animate-brand-slow:   700ms;
+}
+
+/* ── Semantic element styles ────────────────────────────────────────── */
+html {
+  font-family: var(--font-sans);
+  color: var(--color-brand-text-body);
+  background: var(--color-brand-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  color: var(--color-brand-text-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); }   /* ~36–60 */
+h2 { font-size: clamp(1.875rem, 4vw, 2.5rem); }   /* ~30–40 */
+h3 { font-size: 1.5rem; }                         /* 24 */
+h4 { font-size: 1.125rem; }                       /* 18 */
+
+p, li {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-brand-text-body);
+}
+
+a {
+  color: var(--color-brand-primary);
+  text-decoration: none;
+  transition: color var(--animate-brand-fast) var(--ease-brand);
+}
+a:hover { color: var(--color-brand-primary-dark); }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--color-prose-code);
+  background: var(--color-brand-surface);
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+}
+
+/* Utility — eyebrow / tag label (used in section headers) */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-brand-primary);
+}
+
+.text-xxs { font-size: 0.625rem; line-height: 1rem; }

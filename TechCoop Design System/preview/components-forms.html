@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:var(--color-brand-surface);}
+  .wrap{padding:22px 24px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .box{background:#fff;border-radius:1rem;padding:16px;border:1px solid var(--color-brand-border)}
+  label{font-family:Lato,sans-serif;font-size:11px;font-weight:700;color:#44403C;text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:6px}
+  input,textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--color-brand-border);border-radius:.5rem;font-family:Lato,sans-serif;font-size:14px;color:#1C1917;background:#fff;outline:none;transition:border-color .2s}
+  input:focus,textarea:focus{border-color:#008181;box-shadow:0 0 0 3px rgba(0,129,129,.1)}
+  .hint{font-size:11px;color:#008181;margin-top:6px;font-family:Lato,sans-serif;display:flex;align-items:center;gap:4px}
+  .hint .dot{width:5px;height:5px;border-radius:50%;background:#2dd4bf}
+</style></head><body><div class="wrap">
+  <div class="box">
+    <label>Work Email</label>
+    <input placeholder="your.email@company.com">
+    <div class="hint"><span class="dot"></span>Required · default state</div>
+  </div>
+  <div class="box">
+    <label>Message</label>
+    <input value="I'm interested in cashew sourcing" style="border-color:#008181;box-shadow:0 0 0 3px rgba(0,129,129,.1)">
+    <div class="hint"><span class="dot"></span>Focused state</div>
+  </div>
+</div></body></html>

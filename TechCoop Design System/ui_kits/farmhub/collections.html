@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Farmhub — Collections (C: tinted header)</title>
+<meta name="viewport" content="width=1440">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./shell.css">
+<link rel="stylesheet" href="./components.css">
+<style>
+.coll-filters{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.coll-filters .search{width:320px}
+.coll-filters .group-by{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--color-dim);font-size:12px;font-weight:600}
+
+/* C: tint only in a section header strip */
+.sec{margin-bottom:28px}
+.sec-head{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:10px 10px 0 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em}
+.sec.overdue .sec-head{background:var(--app-red-extra-light);color:var(--app-red)}
+.sec.near-due .sec-head{background:var(--status-caution-bg);color:var(--status-caution)}
+.sec-head .count{margin-left:auto;background:#fff;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.sec-head svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.2;fill:none}
+
+.sec-body{padding:14px 0 0}
+.group-head{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px;padding:0 2px}
+.group-head .label{font-weight:700;font-size:12px;color:var(--app-strong);text-transform:uppercase;letter-spacing:0.08em}
+.group-head .cnt{font-weight:600;font-size:12px;color:var(--color-dim)}
+.group-head .cnt::before{content:"·";margin-right:6px}
+
+.case-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.case-card{background:#fff;border:1px solid var(--app-border);border-radius:var(--radius-md);padding:14px;display:flex;flex-direction:column;gap:8px;transition:box-shadow .15s}
+.case-card:hover{box-shadow:var(--shadow-accent)}
+.case-card .cust-name{font-size:13px;font-weight:600;color:var(--app-strong);line-height:1.35}
+.case-card .total-lbl{font-size:10px;color:var(--color-subtle);text-transform:uppercase;letter-spacing:0.12em;margin-top:4px}
+.case-card .total-amt{font-size:22px;font-weight:800;letter-spacing:-0.02em;color:var(--app-strong);font-variant-numeric:tabular-nums}
+.case-card .total-amt em{font-style:normal;font-size:12px;font-weight:600;color:var(--color-subtle);margin-left:4px}
+.case-card .foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--app-border);font-size:11px;color:var(--color-subtle)}
+.case-card .foot .last{display:flex;align-items:center;gap:6px}
+.case-card .foot svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
+/* Quieter difficulty chip — neutral by default; only "hard" keeps a tint */
+.diff-quiet{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;background:var(--app-surface);color:var(--color-dim)}
+.diff-quiet.hard{background:var(--status-danger-bg);color:var(--app-red)}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" data-active="collections"></aside>
+<main>
+  <div class="topbar">
+    <h1>Collection Cases</h1>
+    <span class="pill-date">MAR 2026</span>
+    <div class="topbar-right">
+      <div class="user-chip">
+        <div class="avatar" style="background:#dbeae9;color:#008282">TH</div>
+        <div class="u-meta">
+          <div class="u-name">Trần Hoàng</div>
+          <div class="u-role">AM · Dak Lak Hub</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <header class="fh-page-header">
+      <div>
+        <h1 class="phh-title">Collection Cases</h1>
+        <p class="phh-sub">14 open cases — 9 overdue, 5 near due</p>
+      </div>
+      <div class="phh-actions">
+        <div class="tabs"><button class="on">Collection Cases</button><button>Payment</button></div>
+      </div>
+    </header>
+
+    <div class="coll-filters">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input placeholder="Search by customer, case ID…">
+      </div>
+      <div class="group-by">
+        <span>Group by</span>
+        <button class="fh-btn secondary">Due date <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Overdue section -->
+    <section class="sec overdue">
+      <div class="sec-head">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Overdue
+        <span class="count">9</span>
+      </div>
+      <div class="sec-body">
+        <div class="group-head"><span class="label">More than 30 days</span><span class="cnt">3 cases</span></div>
+        <div class="case-grid">
+          <article class="case-card"><span class="fh-due severity-hard">46d ago</span><div class="cust-name">HTX Cà Phê Sơn La — Coop No. 118</div><div class="total-lbl">Total Due</div><div class="total-amt">842,500,000<em>VND</em></div><div class="foot"><span class="last">Updated 08/03/2026</span><span class="diff-quiet hard">Hard</span></div></article>
+          <article class="case-card"><span class="fh-due severity-hard">38d ago</span><div class="cust-name">Nguyễn Văn Tùng — Durian Đắk Lắk</div><div class="total-lbl">Total Due</div><div class="total-amt">512,000,000<em>VND</em></div><div class="foot"><span class="last">Updated 14/03/2026</span><span class="diff-quiet hard">Hard</span></div></article>
+          <article class="case-card"><span class="fh-due severity-hard">33d ago</span><div class="cust-name">Công ty TNHH Hồ Tiêu Chư Sê</div><div class="total-lbl">Total Due</div><div class="total-amt">318,400,000<em>VND</em></div><div class="foot"><span class="last">Updated 19/03/2026</span><span class="diff-quiet">Medium</span></div></article>
+        </div>
+
+        <div class="group-head"><span class="label">8-30 days</span><span class="cnt">4 cases</span></div>
+        <div class="case-grid">
+          <article class="case-card"><span class="fh-due severity-medium">22d ago</span><div class="cust-name">HTX Điều Bình Phước</div><div class="total-lbl">Total Due</div><div class="total-amt">620,000,000<em>VND</em></div><div class="foot"><span class="last">Updated 01/04/2026</span><span class="diff-quiet">Medium</span></div></article>
+          <article class="case-card"><span class="fh-due severity-medium">16d ago</span><div class="cust-name">Trần Thị Lan — Dragon-fruit Bình Thuận</div><div class="total-lbl">Total Due</div><div class="total-amt">184,600,000<em>VND</em></div><div class="foot"><span class="last">Updated 05/04/2026</span><span class="diff-quiet">Medium</span></div></article>
+          <article class="case-card"><span class="fh-due severity-medium">11d ago</span><div class="cust-name">HTX Xoài Cao Lãnh</div><div class="total-lbl">Total Due</div><div class="total-amt">245,800,000<em>VND</em></div><div class="foot"><span class="last">Updated 10/04/2026</span><span class="diff-quiet">Soft</span></div></article>
+        </div>
+
+        <div class="group-head"><span class="label">1-7 days</span><span class="cnt">2 cases</span></div>
+        <div class="case-grid">
+          <article class="case-card"><span class="fh-due severity-soft">5d ago</span><div class="cust-name">Lê Minh Phúc — Cashew trader</div><div class="total-lbl">Total Due</div><div class="total-amt">92,300,000<em>VND</em></div><div class="foot"><span class="last">Updated 16/04/2026</span><span class="diff-quiet">Soft</span></div></article>
+          <article class="case-card"><span class="fh-due severity-soft">2d ago</span><div class="cust-name">HTX Dừa Bến Tre</div><div class="total-lbl">Total Due</div><div class="total-amt">128,750,000<em>VND</em></div><div class="foot"><span class="last">Updated 19/04/2026</span><span class="diff-quiet">Soft</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Near due section -->
+    <section class="sec near-due">
+      <div class="sec-head">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Near due
+        <span class="count">5</span>
+      </div>
+      <div class="sec-body">
+        <div class="group-head"><span class="label">In 7 days</span><span class="cnt">3 cases</span></div>
+        <div class="case-grid">
+          <article class="case-card"><span class="fh-due severity-near">In 3d</span><div class="cust-name">Công ty Cà Phê Tây Nguyên</div><div class="total-lbl">Total Due</div><div class="total-amt">1,420,000,000<em>VND</em></div><div class="foot"><span class="last">Updated 18/04/2026</span><span class="diff-quiet">Soft</span></div></article>
+          <article class="case-card"><span class="fh-due severity-near">In 5d</span><div class="cust-name">HTX Dứa Tiền Giang</div><div class="total-lbl">Total Due</div><div class="total-amt">286,000,000<em>VND</em></div><div class="foot"><span class="last">Updated 17/04/2026</span><span class="diff-quiet">Soft</span></div></article>
+          <article class="case-card"><span class="fh-due severity-near">In 7d</span><div class="cust-name">Phạm Văn Hùng — Chanh dây Gia Lai</div><div class="total-lbl">Total Due</div><div class="total-amt">142,500,000<em>VND</em></div><div class="foot"><span class="last">Updated 15/04/2026</span><span class="diff-quiet">Soft</span></div></article>
+        </div>
+
+        <div class="group-head"><span class="label">8-30 days</span><span class="cnt">2 cases</span></div>
+        <div class="case-grid">
+          <article class="case-card"><span class="fh-due severity-far">In 12d</span><div class="cust-name">HTX Quế Yên Bái</div><div class="total-lbl">Total Due</div><div class="total-amt">215,800,000<em>VND</em></div><div class="foot"><span class="last">Updated 12/04/2026</span><span class="diff-quiet">Soft</span></div></article>
+          <article class="case-card"><span class="fh-due severity-far">In 21d</span><div class="cust-name">Nguyễn Thu Hà — Sầu riêng Tiền Giang</div><div class="total-lbl">Total Due</div><div class="total-amt">468,200,000<em>VND</em></div><div class="foot"><span class="last">Updated 08/04/2026</span><span class="diff-quiet">Medium</span></div></article>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+</div>
+<script src="./shell.js"></script>
+</body>
+</html>

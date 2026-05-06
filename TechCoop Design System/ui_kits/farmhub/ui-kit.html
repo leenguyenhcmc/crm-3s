@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Farmhub — UI Kit</title>
+<meta name="viewport" content="width=1600">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="./tokens.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f2f3f7}
+.frame-wrap{width:100%;height:100%;overflow:hidden;background:#f2f3f7;position:relative}
+.frame-wrap iframe{width:100%;height:100%;border:0;display:block;background:#f2f3f7}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="./design-canvas.jsx"></script>
+<script type="text/babel">
+const { DCSection, DCArtboard } = window;
+
+function Frame({ src }) {
+  return (
+    <div className="frame-wrap">
+      <iframe src={src} loading="lazy" />
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <DCSection id="am-views" title="Account Manager workspace">
+      <DCArtboard id="individual" label="Individual Dashboard" width={1440} height={1900}>
+        <Frame src="./individual-dashboard.html" />
+      </DCArtboard>
+      <DCArtboard id="collections" label="Collections — Cases" width={1440} height={2200}>
+        <Frame src="./collections.html" />
+      </DCArtboard>
+      <DCArtboard id="customer" label="Customer Detail — Overview" width={1440} height={1450}>
+        <Frame src="./customer-details.html" />
+      </DCArtboard>
+      <DCArtboard id="sale-order" label="Sales Order — List" width={1440} height={1900}>
+        <Frame src="./sale-order.html" />
+      </DCArtboard>
+      <DCArtboard id="planning" label="Monthly Planning (existing)" width={1440} height={1600}>
+        <Frame src="./index.html" />
+      </DCArtboard>
+    </DCSection>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

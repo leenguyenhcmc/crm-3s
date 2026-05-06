@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Farmhub — Monthly Planning</title>
+<meta name="viewport" content="width=1440">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="./tokens.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--app-background);color:var(--app-strong);font-family:Inter,var(--font-sans);font-size:14px}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:transparent;color:inherit}
+  .layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+
+  /* Sidebar */
+  aside{background:#fff;border-right:1px solid var(--app-border-strong);padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+  .brand{display:flex;align-items:center;gap:10px;padding:10px 12px 18px;border-bottom:1px solid var(--app-surface-subtle);margin-bottom:12px}
+  .brand img{width:34px;height:34px}
+  .brand .wm{font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--app-primary);letter-spacing:-0.01em}
+  .brand .sub{font-size:9px;color:var(--color-dim);text-transform:uppercase;letter-spacing:0.12em;margin-top:2px}
+  .nav-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:8px;color:var(--app-label);font-size:15px;cursor:pointer;transition:background .15s}
+  .nav-item:hover{background:var(--app-surface)}
+  .nav-item.active{background:var(--app-border-strong);color:var(--app-primary);font-weight:700}
+  .nav-item svg{width:20px;height:20px;stroke-width:2}
+  .nav-group{padding-left:22px}
+  .nav-group .nav-item{font-size:14px;padding:7px 14px}
+  .sidebar-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--app-surface-subtle);display:flex;align-items:center;gap:8px;padding-left:12px}
+  .sidebar-foot svg{width:18px;height:18px;color:var(--color-dim)}
+  .sidebar-foot span{font-size:13px;color:var(--color-dim)}
+
+  /* Main */
+  main{overflow-x:hidden}
+  .topbar{background:#fff;border-bottom:1px solid var(--app-border-strong);padding:14px 24px;display:flex;align-items:center;gap:16px}
+  .topbar h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--app-strong);letter-spacing:-0.01em}
+  .pill-date{font-size:12px;color:var(--color-dim);background:var(--app-surface);padding:4px 10px;border-radius:6px;font-weight:500;letter-spacing:0.04em}
+  .tabs{margin-left:auto;display:flex;background:var(--app-surface);padding:3px;border-radius:8px}
+  .tabs button{padding:6px 14px;border-radius:6px;font-size:13px;font-weight:500;color:var(--color-dim)}
+  .tabs button.on{background:#fff;color:var(--app-strong);box-shadow:0 1px 2px rgba(0,0,0,0.04)}
+
+  .content{padding:20px 24px}
+
+  /* Previous period summary line */
+  .prev-period{color:var(--color-dim);font-size:12px;margin-bottom:16px;display:flex;gap:16px;flex-wrap:wrap}
+  .prev-period b{color:var(--app-body);font-weight:600}
+  .prev-period .dpd{color:var(--app-red);font-weight:600}
+
+  /* Current period card */
+  .cp{background:#fff;border-radius:12px;border:1px solid var(--app-border-strong);overflow:hidden;margin-bottom:20px}
+  .cp-head{background:var(--app-primary);color:#fff;padding:10px 18px;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase}
+  .cp-body{padding:18px}
+  .cp-section-label{font-size:12px;font-weight:600;color:var(--app-body);margin-bottom:8px;letter-spacing:0.04em}
+  .cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+  .stat-cell{border:1px solid var(--app-border-strong);border-radius:8px;padding:12px 16px;text-align:center;background:#fff}
+  .stat-cell .lbl{font-size:11px;color:var(--color-dim);margin-bottom:6px;letter-spacing:0.03em}
+  .stat-cell .val{font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--app-strong);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+  .fully-allocated{margin-top:6px;display:flex;align-items:center;gap:6px;color:var(--app-green);font-size:12px;font-weight:500}
+  .fully-allocated svg{width:14px;height:14px;stroke-width:3}
+  .cp-section{margin-bottom:14px}
+  .cp-section:last-child{margin-bottom:0}
+
+  /* Filters row */
+  .filters{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .search{flex:0 0 280px;position:relative}
+  .search input{width:100%;padding:8px 12px 8px 34px;border:1px solid var(--app-border-strong);border-radius:8px;background:#fff;outline:none;font-size:13px}
+  .search input:focus{border-color:var(--app-primary);box-shadow:0 0 0 3px var(--app-primary-tint)}
+  .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--color-dim)}
+  .chip-filter{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid var(--app-border-strong);border-radius:999px;background:#fff;font-size:13px;color:var(--app-label);cursor:pointer;transition:all .15s}
+  .chip-filter:hover{border-color:var(--app-primary)}
+  .chip-filter.on{background:var(--app-primary-tint);border-color:var(--app-primary);color:var(--app-primary);font-weight:600}
+  .row-meta{margin-left:auto;font-size:12px;color:var(--color-dim)}
+
+  /* Table */
+  table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--app-border-strong);font-variant-numeric:tabular-nums}
+  thead th{background:var(--app-primary);color:#fff;font-size:12px;font-weight:600;text-align:left;padding:12px 14px;white-space:nowrap;border-right:1px solid rgba(255,255,255,0.1)}
+  thead th:last-child{border-right:0}
+  thead th.num{text-align:right}
+  .col-lbl{font-size:10px;display:block;opacity:0.75;font-weight:400;text-transform:none;letter-spacing:0.02em;margin-top:2px}
+  tbody td{padding:12px 14px;border-top:1px solid var(--app-surface-subtle);font-size:13px;color:var(--app-body)}
+  tbody td.num{text-align:right;font-variant-numeric:tabular-nums}
+  tbody tr.group{background:#E8F4F4;cursor:pointer}
+  tbody tr.group td{font-weight:700;color:var(--app-primary);font-size:13px;padding-top:9px;padding-bottom:9px}
+  tbody tr.group .chev{display:inline-flex;align-items:center;margin-right:6px;color:var(--app-primary)}
+  tbody tr.group .chev svg{width:14px;height:14px;stroke-width:2.5}
+  tbody tr.am-row:hover{background:var(--app-surface)}
+  .am-name .name{font-weight:600;color:var(--app-strong);font-size:13px}
+  .am-name .sub{font-size:11px;color:var(--color-dim);margin-top:2px}
+  .col-alloc{color:var(--app-green);font-weight:600;cursor:pointer}
+  .col-alloc.underline{text-decoration:underline}
+  .col-proposed{color:var(--app-blue);font-weight:600;cursor:pointer;text-decoration:underline}
+  .col-dpd{color:var(--app-red);font-weight:600}
+  .col-dash{color:var(--color-subtle)}
+  .warn-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;background:var(--app-orange-light);color:var(--app-orange-text);font-size:12px;font-weight:600}
+  .warn-badge svg{width:12px;height:12px;stroke-width:2.5}
+  .eye{color:var(--color-dim);width:16px;height:16px;cursor:pointer}
+  .eye:hover{color:var(--app-primary)}
+  td.eye-cell{width:36px;text-align:center}
+
+  /* Floating FAB */
+  .fab{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:12px;background:var(--app-orange);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(242,157,0,0.35);cursor:pointer}
+  .fab svg{width:22px;height:22px;stroke-width:2.2}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- Sidebar -->
+<aside>
+  <div class="brand">
+    <img src="../../assets/logo.svg" alt="">
+    <div>
+      <div class="wm">TECHCOOP</div>
+      <div class="sub">Cooperation &amp; Logistic</div>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+    Dashboard
+  </div>
+  <div class="nav-group">
+    <div class="nav-item">Individual</div>
+    <div class="nav-item">BU</div>
+  </div>
+
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Customer
+  </div>
+  <div class="nav-group">
+    <div class="nav-item">Existing Customers</div>
+    <div class="nav-item">New Registration</div>
+  </div>
+
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    Sales Order
+  </div>
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/></svg>
+    Collections
+  </div>
+  <div class="nav-item active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+    Activity
+  </div>
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Account Info
+  </div>
+
+  <div class="sidebar-foot">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+    <span>English</span>
+  </div>
+</aside>
+
+<!-- Main -->
+<main>
+  <div class="topbar">
+    <h1>Monthly Planning</h1>
+    <span class="pill-date">APR26 · milVND</span>
+    <div class="tabs">
+      <button class="on">Manager</button>
+      <button>Customers</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="prev-period">
+      <span><b>PREVIOUS PERIOD:</b></span>
+      <span>Revenue <b>586.700</b></span>
+      <span>Max O/S <b>484.809</b></span>
+      <span>O/S <b>250.691</b> <span class="dpd">[DPD 29.855 · 11,91%]</span></span>
+    </div>
+
+    <div class="cp">
+      <div class="cp-head">CURRENT PERIOD (APR26)</div>
+      <div class="cp-body">
+        <div class="cp-section">
+          <div class="cp-section-label">REVENUE</div>
+          <div class="cp-grid">
+            <div class="stat-cell"><div class="lbl">CEO Target</div><div class="val">180.000</div></div>
+            <div class="stat-cell"><div class="lbl">Allocated</div><div class="val">250.000</div></div>
+            <div class="stat-cell"><div class="lbl">AM Proposed</div><div class="val">175.300</div></div>
+          </div>
+          <div class="fully-allocated"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fully allocated</div>
+        </div>
+        <div class="cp-section">
+          <div class="cp-section-label">MAX O/S</div>
+          <div class="cp-grid">
+            <div class="stat-cell"><div class="lbl">CEO Target</div><div class="val">170.433</div></div>
+            <div class="stat-cell"><div class="lbl">Allocated</div><div class="val">252.161</div></div>
+            <div class="stat-cell"><div class="lbl">AM Proposed</div><div class="val">246.058</div></div>
+          </div>
+          <div class="fully-allocated"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fully allocated</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input placeholder="Search...">
+      </div>
+      <button class="chip-filter" data-f="all">All <span style="opacity:0.6">(31)</span></button>
+      <button class="chip-filter on" data-f="has">Has Customer <span>(19)</span></button>
+      <button class="chip-filter" data-f="dpd">DPD <span style="opacity:0.6">(14)</span></button>
+      <span class="row-meta">31 members · 2 groups</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>AM Name</th>
+          <th class="num">Revenue<span class="col-lbl">Allocated</span></th>
+          <th class="num">Max O/S<span class="col-lbl">Allocated</span></th>
+          <th class="num">Revenue<span class="col-lbl">Proposed</span></th>
+          <th class="num">Max O/S<span class="col-lbl">Proposed</span></th>
+          <th class="num">DPD Amount</th>
+          <th>Warning</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="group"><td colspan="8"><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline;vertical-align:-2px;margin-right:6px"><path d="M3 9a2 2 0 0 1 2-2h3l2 3h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Area 10 <span style="opacity:0.7;font-weight:500">(10)</span>
+        </td></tr>
+
+        <tr class="am-row">
+          <td class="am-name"><div class="name">Nguyen Huynh Cam Duyen</div><div class="sub">9 Existing Customers · 0 Leads</div></td>
+          <td class="num col-alloc">5.000</td>
+          <td class="num col-alloc">5.724</td>
+          <td class="num col-proposed">2.500</td>
+          <td class="num col-proposed">5.724</td>
+          <td class="num col-dash">—</td>
+          <td><span class="col-dash">—</span></td>
+          <td class="eye-cell"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></td>
+        </tr>
+        <tr class="am-row">
+          <td class="am-name"><div class="name">Lam Thanh Thuy</div><div class="sub">16 Existing Customers · 0 Leads</div></td>
+          <td class="num col-alloc underline">25.000</td>
+          <td class="num col-alloc underline">12.871</td>
+          <td class="num col-proposed">14.800</td>
+          <td class="num col-proposed">12.073</td>
+          <td class="num col-dpd">2.126 (17,20%)</td>
+          <td><span class="warn-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>DPD</span></td>
+          <td class="eye-cell"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></td>
+        </tr>
+        <tr class="am-row">
+          <td class="am-name"><div class="name">Pham Tu Quoc</div><div class="sub">7 Existing Customers · 0 Leads</div></td>
+          <td class="num col-alloc">5.000</td>
+          <td class="num col-alloc">525</td>
+          <td class="num col-proposed">2.000</td>
+          <td class="num col-proposed">525</td>
+          <td class="num col-dash">—</td>
+          <td><span class="col-dash">—</span></td>
+          <td class="eye-cell"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></td>
+        </tr>
+        <tr class="am-row">
+          <td class="am-name"><div class="name">Huynh Thi Thanh Tra</div><div class="sub">7 Existing Customers · 0 Leads</div></td>
+          <td class="num col-alloc">5.000</td>
+          <td class="num col-alloc">9.328</td>
+          <td class="num col-proposed">5.000</td>
+          <td class="num col-proposed">8.828</td>
+          <td class="num col-dpd">857 (9,18%)</td>
+          <td><span class="warn-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>DPD</span></td>
+          <td class="eye-cell"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></td>
+        </tr>
+        <tr class="am-row">
+          <td class="am-name"><div class="name">Tran Thi Bich Ngoc</div><div class="sub">110 Existing Customers · 0 Leads</div></td>
+          <td class="num col-alloc">30.000</td>
+          <td class="num col-alloc">48.527</td>
+          <td class="num col-proposed">25.000</td>
+          <td class="num col-proposed">48.475</td>
+          <td class="num col-dpd">4.509 (9,92%)</td>
+          <td><span class="warn-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>DPD</span></td>
+          <td class="eye-cell"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+</div>
+
+<div class="fab" title="Switch user">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+</div>
+
+<script>
+  document.querySelectorAll('.chip-filter').forEach(c => c.onclick = e => {
+    document.querySelectorAll('.chip-filter').forEach(x => x.classList.remove('on'));
+    c.classList.add('on');
+  });
+  document.querySelectorAll('.tabs button').forEach(c => c.onclick = e => {
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('on'));
+    c.classList.add('on');
+  });
+</script>
+</body>
+</html>

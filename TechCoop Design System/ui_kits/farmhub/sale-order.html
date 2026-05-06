@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Farmhub — Sales Order</title>
+<meta name="viewport" content="width=1440">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./shell.css">
+<link rel="stylesheet" href="./components.css">
+<style>
+/* Page-local rules only */
+.so-card{background:#fff;border:1px solid var(--app-border-strong);border-radius:var(--radius-md);margin-bottom:14px;overflow:hidden}
+.so-card-head{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 180px;gap:18px;padding:16px 18px;border-bottom:1px solid var(--app-border);align-items:end}
+.so-card-parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:14px 18px;border-bottom:1px solid var(--app-border);background:var(--app-surface)}
+.so-card-body{padding:16px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 24px}
+.so-card-foot{border-top:1px solid var(--app-border);background:#fafaf9}
+.so-card-foot details{padding:0}
+.so-card-foot summary{padding:12px 18px;font-size:12px;font-weight:600;color:var(--color-dim);cursor:pointer;display:flex;align-items:center;gap:6px;list-style:none}
+.so-card-foot summary::-webkit-details-marker{display:none}
+.so-card-foot summary::before{content:"▸";font-size:10px;transition:transform .15s;color:var(--app-primary)}
+.so-card-foot details[open] summary::before{transform:rotate(90deg)}
+.so-card-foot .sched{padding:0 18px 16px}
+.so-card-foot .sched table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;background:#fff;border:1px solid var(--app-border);border-radius:var(--radius-sm);overflow:hidden}
+.so-card-foot .sched th{background:var(--app-surface);color:var(--color-dim);font-weight:600;text-align:left;padding:8px 12px;letter-spacing:0.02em;text-transform:uppercase;font-size:10px}
+.so-card-foot .sched td{padding:10px 12px;border-top:1px solid var(--app-surface-subtle);color:var(--app-body);font-variant-numeric:tabular-nums}
+.so-card-foot .sched th.num,.so-card-foot .sched td.num{text-align:right}
+.so-card-foot .sched tr.totals td{font-weight:700;color:var(--app-strong);background:var(--app-surface);border-top:1px solid var(--app-border-strong)}
+
+.so-filter-row{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.so-filter-row .search{flex:1;max-width:520px}
+.so-pagination{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-dim)}
+.so-pagination button{width:28px;height:28px;border-radius:6px;border:1px solid var(--app-border-strong);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.so-filter-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--app-border-strong);border-radius:8px;background:#fff;font-size:13px;color:var(--app-strong);font-weight:500;cursor:pointer}
+.so-filter-btn .dot{width:6px;height:6px;border-radius:50%;background:var(--app-primary)}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" data-active="sale-order"></aside>
+<main>
+  <div class="topbar">
+    <h1>Sales Order</h1>
+    <span class="pill-date">154 ACTIVE</span>
+    <div class="topbar-right">
+      <div class="user-chip">
+        <div class="avatar" style="background:#dbeae9;color:#008282">TH</div>
+        <div class="u-meta">
+          <div class="u-name">Trần Hoàng</div>
+          <div class="u-role">AM · Dak Lak Hub</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Canonical page header -->
+    <header class="fh-page-header">
+      <div>
+        <h1 class="phh-title">Sales Orders</h1>
+        <p class="phh-sub">154 active orders across 42 customers — 3 need review</p>
+      </div>
+      <div class="phh-actions">
+        <button class="fh-btn secondary">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+        <button class="fh-btn primary">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New order
+        </button>
+      </div>
+    </header>
+
+    <!-- Summary metrics -->
+    <div class="fh-metric-row cols-3" style="margin-bottom:16px">
+      <div class="fh-metric">
+        <div class="m-lbl">Outstanding</div>
+        <div class="m-val">42,180,000,000 <span class="ccy">VND</span></div>
+      </div>
+      <div class="fh-metric tone-primary">
+        <div class="m-lbl">Remaining Disbursement</div>
+        <div class="m-val">8,620,000,000 <span class="ccy">VND</span></div>
+      </div>
+      <div class="fh-metric tone-warning">
+        <div class="m-lbl">Uninvoiced Amount</div>
+        <div class="m-val">3,120,000,000 <span class="ccy">VND</span></div>
+      </div>
+    </div>
+
+    <!-- Filter row -->
+    <div class="so-filter-row">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input placeholder="Search by customer or order ref…">
+      </div>
+      <button class="so-filter-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        Filters
+        <span class="dot"></span>
+        <span style="color:var(--color-dim);font-weight:600">2</span>
+      </button>
+      <div class="so-pagination">
+        <span>1–10 of 154</span>
+        <button><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Order card 1 -->
+    <article class="so-card">
+      <div class="so-card-head">
+        <div class="fh-field">
+          <div class="fh-field-lbl">Sales Order · <span class="fh-chip tone-info no-dot" style="padding:1px 8px;font-size:9px">Reviewed</span></div>
+          <div class="fh-field-val sm">SO-2604-0142 <span class="hint">ORD-884291</span></div>
+        </div>
+        <div class="fh-field"><div class="fh-field-lbl">Effective</div><div class="fh-field-val sm">12/03/2026</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Sale Amount</div><div class="fh-field-val">4,820,000,000</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Outstanding</div><div class="fh-field-val primary">2,140,000,000</div></div>
+        <button class="fh-btn primary">View Detail <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+
+      <div class="so-card-parties">
+        <div class="fh-field"><div class="fh-field-lbl">Vendor</div><div class="fh-field-val sm">HTX Cà Phê Sơn La</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Customer</div><div class="fh-field-val sm">Công ty TNHH Cà Phê Tây Nguyên</div></div>
+      </div>
+
+      <div class="so-card-body">
+        <div class="fh-field"><div class="fh-field-lbl">Purchase</div><div class="fh-field-val sm">3,960,000,000</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Invoiced</div><div class="fh-field-val sm">2,680,000,000</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Order Profit</div><div class="fh-field-val sm">7.2% <span class="hint">347,040,000</span></div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Sharing Profit</div><div class="fh-field-val sm">30%</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Remaining Disbursement</div><div class="fh-field-val sm">280,000,000</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Uninvoiced</div><div class="fh-field-val sm">2,140,000,000</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Payment Term</div><div class="fh-field-val sm">45d after invoice</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Payment Discount</div><div class="fh-field-val sm">1.5% <span class="hint">72,300,000</span></div></div>
+      </div>
+
+      <div class="so-card-foot">
+        <details open>
+          <summary>Payment schedule · 3 milestones</summary>
+          <div class="sched">
+            <table>
+              <thead><tr><th>Milestone</th><th>Due Date</th><th class="num">Planned</th><th class="num">Invoiced</th><th class="num">Paid</th><th class="num">Outstanding</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>PM-01</td><td>12/04/2026</td><td class="num">1,600,000,000</td><td class="num">1,600,000,000</td><td class="num">1,600,000,000</td><td class="num">0</td><td><span class="fh-chip tone-success">Paid</span></td></tr>
+                <tr><td>PM-02</td><td>12/05/2026</td><td class="num">1,600,000,000</td><td class="num">1,080,000,000</td><td class="num">520,000,000</td><td class="num" style="color:var(--app-orange-text);font-weight:700">1,080,000,000</td><td><span class="fh-chip tone-warning">Partial</span></td></tr>
+                <tr><td>PM-03</td><td>12/06/2026</td><td class="num">1,620,000,000</td><td class="num">—</td><td class="num">—</td><td class="num" style="color:var(--app-primary);font-weight:700">1,620,000,000</td><td><span class="fh-chip tone-info">Upcoming</span></td></tr>
+                <tr class="totals"><td colspan="2">Totals</td><td class="num">4,820,000,000</td><td class="num">2,680,000,000</td><td class="num">2,120,000,000</td><td class="num">2,700,000,000</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- Order card 2 -->
+    <article class="so-card">
+      <div class="so-card-head">
+        <div class="fh-field">
+          <div class="fh-field-lbl">Sales Order · <span class="fh-chip tone-warning no-dot" style="padding:1px 8px;font-size:9px">Needs review</span></div>
+          <div class="fh-field-val sm">SO-2604-0139 <span class="hint">ORD-884186</span></div>
+        </div>
+        <div class="fh-field"><div class="fh-field-lbl">Effective</div><div class="fh-field-val sm">08/03/2026</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Sale Amount</div><div class="fh-field-val">1,820,000,000</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Outstanding</div><div class="fh-field-val primary">1,420,000,000</div></div>
+        <button class="fh-btn primary">View Detail <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+      <div class="so-card-parties">
+        <div class="fh-field"><div class="fh-field-lbl">Vendor</div><div class="fh-field-val sm">HTX Điều Bình Phước</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Customer</div><div class="fh-field-val sm">Olam Food Ingredients VN</div></div>
+      </div>
+      <div class="so-card-body">
+        <div class="fh-field"><div class="fh-field-lbl">Purchase</div><div class="fh-field-val sm">1,510,000,000</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Invoiced</div><div class="fh-field-val sm">400,000,000</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Order Profit</div><div class="fh-field-val sm">6.4% <span class="hint">116,480,000</span></div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Sharing Profit</div><div class="fh-field-val sm">25%</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Remaining Disbursement</div><div class="fh-field-val sm">520,000,000</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Uninvoiced</div><div class="fh-field-val sm">1,420,000,000</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Payment Term</div><div class="fh-field-val sm">30d after invoice</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Payment Discount</div><div class="fh-field-val sm">1.0% <span class="hint">18,200,000</span></div></div>
+      </div>
+    </article>
+
+    <!-- Order card 3 -->
+    <article class="so-card">
+      <div class="so-card-head">
+        <div class="fh-field">
+          <div class="fh-field-lbl">Sales Order · <span class="fh-chip tone-info no-dot" style="padding:1px 8px;font-size:9px">Reviewed</span></div>
+          <div class="fh-field-val sm">SO-2603-0127 <span class="hint">ORD-884012</span></div>
+        </div>
+        <div class="fh-field"><div class="fh-field-lbl">Effective</div><div class="fh-field-val sm">22/02/2026</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Sale Amount</div><div class="fh-field-val">2,640,000,000</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Outstanding</div><div class="fh-field-val primary">980,000,000</div></div>
+        <button class="fh-btn primary">View Detail <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+      <div class="so-card-parties">
+        <div class="fh-field"><div class="fh-field-lbl">Vendor</div><div class="fh-field-val sm">HTX Xoài Cao Lãnh</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Customer</div><div class="fh-field-val sm">Dole Vietnam — Ho Chi Minh</div></div>
+      </div>
+      <div class="so-card-body">
+        <div class="fh-field"><div class="fh-field-lbl">Purchase</div><div class="fh-field-val sm">2,180,000,000</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Invoiced</div><div class="fh-field-val sm">1,660,000,000</div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Order Profit</div><div class="fh-field-val sm">8.1% <span class="hint">213,840,000</span></div></div>
+        <div class="fh-field"><div class="fh-field-lbl">Sharing Profit</div><div class="fh-field-val sm">30%</div></div>
+      </div>
+    </article>
+  </div>
+</main>
+</div>
+<script src="./shell.js"></script>
+</body>
+</html>
