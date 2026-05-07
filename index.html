@@ -41,10 +41,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       Customers
     </div>
-    <div class="nav-item ni" onclick="nav(this,'suppliers')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-        Suppliers
-    </div>
+
     <div class="nav-item ni" onclick="nav(this,'smperf')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         SM Performance
@@ -70,6 +67,10 @@
     </div>
 
     <div class="sidebar-group-label">System & Setup</div>
+    <div class="nav-item ni" onclick="nav(this,'suppliers')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        Suppliers
+    </div>
     <div class="nav-item ni" onclick="nav(this,'emps')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
         Employees
@@ -297,24 +298,27 @@
       <div class="filters">
         <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Search suppliers..." id="ss" oninput="rS()"></div>
         <select class="fs" id="sng" onchange="rS()"><option value="">All Industries</option></select>
-        <select class="fs" id="sgrp" onchange="rS()"><option value="">All Groups</option><option>Outsource</option><option>Other</option></select>
-        <div class="tabs" style="margin-left:auto">
+        <select class="fs" id="stype" onchange="rS()"><option value="">All Types</option><option>Company</option><option>Freelancer</option></select>
+        <div class="tabs" style="margin-left:auto;overflow-x:auto">
             <button class="stab on" data-tab="all" onclick="setSTab(this,'all')">All</button>
-            <button class="stab" data-tab="outsource" onclick="setSTab(this,'outsource')">Outsource</button>
-            <button class="stab" data-tab="other" onclick="setSTab(this,'other')">Other</button>
+            <button class="stab" data-tab="CMO" onclick="setSTab(this,'CMO')">CMO</button>
+            <button class="stab" data-tab="CDO" onclick="setSTab(this,'CDO')">CDO</button>
+            <button class="stab" data-tab="CTO" onclick="setSTab(this,'CTO')">CTO</button>
+            <button class="stab" data-tab="CPO" onclick="setSTab(this,'CPO')">CPO</button>
+            <button class="stab" data-tab="CFO" onclick="setSTab(this,'CFO')">CFO</button>
         </div>
       </div>
 
       <div class="fh-datacard">
-        <div class="fh-datacard-body">
+        <div class="fh-datacard-body" style="overflow-x:auto">
             <table class="data">
               <thead><tr>
                 <th>Supplier Name</th>
-                <th>Group</th>
+                <th>Type</th>
+                <th>Services</th>
                 <th>Industry</th>
-                <th>Capability</th>
                 <th>Contact</th>
-                <th>Status</th>
+                <th>Performance</th>
               </tr></thead>
               <tbody id="slist"></tbody>
             </table>
@@ -14575,113 +14579,26 @@ const arData = [
 
 // === SUPPLIERS DATA ===
 let suppliers = [
-  {
-    id: 'SUP-001',
-    name: 'Nhà máy đóng gói Tân Phú',
-    nganh: ['Sầu Riêng', 'Xoài'],
-    desc: 'Nhà máy đóng gói chuyên nghiệp, công suất 500 tấn/tháng',
-    supplier_group: 'Outsource',
-    pic: 'Phong Nguyen',
-    tax_id: '0123456789',
-    addresses: [
-      {
-        type: 'Warehouse',
-        address: 'KCN Tân Phú, Đồng Nai',
-        is_primary: true
-      }
-    ],
-    assets: [
-      { name: 'Vùng trồng Tân Phú 1', area: '15 ha', product: 'Sầu Riêng', location: 'Đồng Nai' },
-      { name: 'Nhà máy đóng gói', area: '5000 m²', product: 'Đa dạng', location: 'KCN Tân Phú' }
-    ],
-    certs: [
-      { name: 'GlobalGAP', issuer: 'FoodCertVN', exp: '2026-12-31', status: 'Active' },
-      { name: 'HACCP', issuer: 'SGS Vietnam', exp: '2026-08-15', status: 'Active' }
-    ]
-  },
-  {
-    id: 'SUP-002',
-    name: 'Long An Fresh Processing',
-    nganh: ['Rau Củ', 'Trái Cây'],
-    desc: 'Chuyên sơ chế rau củ quả xuất khẩu',
-    supplier_group: 'Outsource',
-    pic: 'Vi Thai',
-    tax_id: '0987654321',
-    addresses: [
-      {
-        type: 'Office',
-        address: 'Số 123 Hùng Vương, TP.Tân An, Long An',
-        is_primary: true
-      }
-    ],
-    assets: [
-      { name: 'Xưởng sơ chế Long An', area: '3000 m²', product: 'Rau củ', location: 'Long An' }
-    ],
-    certs: [
-      { name: 'VietGAP', issuer: 'Sở NN&PTNT', exp: '2027-03-20', status: 'Active' }
-    ]
-  },
-  {
-    id: 'SUP-003',
-    name: 'Logistics Miền Tây',
-    nganh: ['Tổng hợp'],
-    desc: 'Dịch vụ vận chuyển lạnh chuyên nghiệp',
-    supplier_group: 'Other',
-    pic: 'Khoa Pham',
-    tax_id: '0456789123',
-    addresses: [
-      {
-        type: 'Office',
-        address: 'Số 456 Lý Thường Kiệt, TP.Cần Thơ',
-        is_primary: true
-      }
-    ],
-    assets: [],
-    certs: [
-      { name: 'ISO 9001:2015', issuer: 'TÜV SÜD', exp: '2026-11-30', status: 'Active' }
-    ]
-  },
-  {
-    id: 'SUP-004',
-    name: 'Đông Lạnh Bình Dương',
-    nganh: ['Xoài', 'Sầu Riêng'],
-    desc: 'Kho đông lạnh công suất lớn 2000 tấn',
-    supplier_group: 'Outsource',
-    pic: 'Phong Nguyen',
-    tax_id: '0789456123',
-    addresses: [
-      {
-        type: 'Warehouse',
-        address: 'KCN VSIP II, Bình Dương',
-        is_primary: true
-      }
-    ],
-    assets: [
-      { name: 'Kho lạnh VSIP', area: '8000 m²', product: 'Đa dạng', location: 'Bình Dương' }
-    ],
-    certs: [
-      { name: 'BRC Food Safety', issuer: 'SGS', exp: '2026-09-30', status: 'Active' },
-      { name: 'FSSC 22000', issuer: 'DNV', exp: '2027-01-15', status: 'Active' }
-    ]
-  },
-  {
-    id: 'SUP-005',
-    name: 'Vật tư nông nghiệp Cửu Long',
-    nganh: ['Tổng hợp'],
-    desc: 'Cung cấp vật tư nông nghiệp, bao bì',
-    supplier_group: 'Other',
-    pic: 'Vi Thai',
-    tax_id: '0321654987',
-    addresses: [
-      {
-        type: 'Office',
-        address: 'Số 78 CMT8, TP.Mỹ Tho, Tiền Giang',
-        is_primary: true
-      }
-    ],
-    assets: [],
-    certs: []
-  }
+  { id: 'SUP-001', name: 'Nhà máy đóng gói Tân Phú', nganh: ['Sầu Riêng', 'Xoài'], desc: 'Nhà máy đóng gói chuyên nghiệp, công suất 500 tấn/tháng', type: 'Company', services: ['CPO', 'CTO'], pic: 'Phong Nguyen', tax_id: '0123456789', addresses: [{ type: 'Warehouse', address: 'KCN Tân Phú, Đồng Nai', is_primary: true }], assets: [{ name: 'Vùng trồng Tân Phú 1', area: '15 ha', product: 'Sầu Riêng', location: 'Đồng Nai' }, { name: 'Nhà máy đóng gói', area: '5000 m²', product: 'Đa dạng', location: 'KCN Tân Phú' }], certs: [{ name: 'GlobalGAP', issuer: 'FoodCertVN', exp: '2026-12-31', status: 'Active' }, { name: 'HACCP', issuer: 'SGS Vietnam', exp: '2026-08-15', status: 'Active' }] },
+  { id: 'SUP-002', name: 'Long An Fresh Processing', nganh: ['Rau Củ', 'Trái Cây'], desc: 'Chuyên sơ chế rau củ quả xuất khẩu', type: 'Company', services: ['CPO'], pic: 'Vi Thai', tax_id: '0987654321', addresses: [{ type: 'Office', address: 'Số 123 Hùng Vương, TP.Tân An, Long An', is_primary: true }], assets: [{ name: 'Xưởng sơ chế Long An', area: '3000 m²', product: 'Rau củ', location: 'Long An' }], certs: [{ name: 'VietGAP', issuer: 'Sở NN&PTNT', exp: '2027-03-20', status: 'Active' }] },
+  { id: 'SUP-003', name: 'Logistics Miền Tây', nganh: ['Tổng hợp'], desc: 'Dịch vụ vận chuyển lạnh chuyên nghiệp', type: 'Company', services: ['CTO'], pic: 'Khoa Pham', tax_id: '0456789123', addresses: [{ type: 'Office', address: 'Số 456 Lý Thường Kiệt, TP.Cần Thơ', is_primary: true }], assets: [], certs: [{ name: 'ISO 9001:2015', issuer: 'TÜV SÜD', exp: '2026-11-30', status: 'Active' }] },
+  { id: 'SUP-004', name: 'Đông Lạnh Bình Dương', nganh: ['Xoài', 'Sầu Riêng'], desc: 'Kho đông lạnh công suất lớn 2000 tấn', type: 'Company', services: ['CPO', 'CDO'], pic: 'Phong Nguyen', tax_id: '0789456123', addresses: [{ type: 'Warehouse', address: 'KCN VSIP II, Bình Dương', is_primary: true }], assets: [{ name: 'Kho lạnh VSIP', area: '8000 m²', product: 'Đa dạng', location: 'Bình Dương' }], certs: [{ name: 'BRC Food Safety', issuer: 'SGS', exp: '2026-09-30', status: 'Active' }, { name: 'FSSC 22000', issuer: 'DNV', exp: '2027-01-15', status: 'Active' }] },
+  { id: 'SUP-005', name: 'Nguyễn Văn Nam (Freelance)', nganh: ['Tổng hợp'], desc: 'Chuyên gia tư vấn marketing và sales', type: 'Freelancer', services: ['CMO'], pic: 'Vi Thai', tax_id: '0321654987', addresses: [{ type: 'Office', address: 'Quận 1, TP.HCM', is_primary: true }], assets: [], certs: [] },
+  { id: 'SUP-006', name: 'Lê Thanh (Freelance CFO)', nganh: ['Tài chính'], desc: 'Chuyên gia tư vấn kế toán, tài chính', type: 'Freelancer', services: ['CFO'], pic: 'Ngọc TTB', tax_id: '8877665544', addresses: [{ type: 'Office', address: 'Quận 3, TP.HCM', is_primary: true }], assets: [], certs: [{ name: 'CPA', issuer: 'Bộ Tài Chính', exp: '2028-12-31', status: 'Active' }] },
+  { id: 'SUP-007', name: 'Global Tech Solutions', nganh: ['Công nghệ'], desc: 'Cung cấp giải pháp phần mềm và hạ tầng ERP', type: 'Company', services: ['CTO', 'CDO'], pic: 'Ngọc TTB', tax_id: '1122334455', addresses: [{ type: 'Office', address: 'Quận Cầu Giấy, Hà Nội', is_primary: true }], assets: [], certs: [{ name: 'ISO 27001', issuer: 'BSI', exp: '2025-10-10', status: 'Active' }] },
+  { id: 'SUP-008', name: 'Hoàng Minh (Freelance CDO)', nganh: ['Tổng hợp'], desc: 'Chuyên gia chuyển đổi số doanh nghiệp', type: 'Freelancer', services: ['CDO'], pic: 'Khoa Pham', tax_id: '9988776655', addresses: [{ type: 'Office', address: 'Quận 7, TP.HCM', is_primary: true }], assets: [], certs: [] },
+  { id: 'SUP-009', name: 'Công ty Bao bì Xanh', nganh: ['Sản xuất bao bì'], desc: 'Cung cấp bao bì sinh học tự phân hủy', type: 'Company', services: ['CPO'], pic: 'Phong Nguyen', tax_id: '4455667788', addresses: [{ type: 'Warehouse', address: 'KCN Sóng Thần, Bình Dương', is_primary: true }], assets: [], certs: [{ name: 'ISO 14001', issuer: 'SGS', exp: '2027-05-01', status: 'Active' }] },
+  { id: 'SUP-010', name: 'Mekong AgriTech', nganh: ['Nông nghiệp công nghệ cao'], desc: 'Phát triển hệ thống tưới tiêu tự động IoT', type: 'Company', services: ['CTO', 'CPO'], pic: 'Vi Thai', tax_id: '6677889900', addresses: [{ type: 'Office', address: 'TP. Sa Đéc, Đồng Tháp', is_primary: true }], assets: [], certs: [] },
+  { id: 'SUP-011', name: 'Trần Vũ (Digital Marketer)', nganh: ['Marketing'], desc: 'Freelancer chuyên chạy ads và SEO Nông sản', type: 'Freelancer', services: ['CMO'], pic: 'Ngọc TTB', tax_id: '5566778899', addresses: [{ type: 'Office', address: 'Quận 10, TP.HCM', is_primary: true }], assets: [], certs: [] },
+  { id: 'SUP-012', name: 'Apex HR Consulting', nganh: ['Nhân sự'], desc: 'Cung cấp nhân sự quản lý cấp cao', type: 'Company', services: ['CFO', 'CMO'], pic: 'Khoa Pham', tax_id: '3344556677', addresses: [{ type: 'Office', address: 'Quận 1, TP.HCM', is_primary: true }], assets: [], certs: [] },
+  { id: 'SUP-013', name: 'Hải Sản Biển Đông', nganh: ['Thủy Sản'], desc: 'Đơn vị sơ chế thủy sản xuất khẩu', type: 'Company', services: ['CPO'], pic: 'Phong Nguyen', tax_id: '2233445566', addresses: [{ type: 'Warehouse', address: 'Cảng Cá Cát Lở, Vũng Tàu', is_primary: true }], assets: [{ name: 'Xưởng sơ chế cá', area: '2000 m²', product: 'Thủy sản', location: 'Vũng Tàu' }], certs: [{ name: 'HACCP', issuer: 'SGS', exp: '2025-12-31', status: 'Active' }] },
+  { id: 'SUP-014', name: 'Đặng Thùy (Freelance CPO)', nganh: ['Tổng hợp'], desc: 'Quản lý chất lượng sản xuất và kiểm định', type: 'Freelancer', services: ['CPO'], pic: 'Vi Thai', tax_id: '1212121212', addresses: [{ type: 'Office', address: 'Quận Gò Vấp, TP.HCM', is_primary: true }], assets: [], certs: [{ name: 'Lean Six Sigma Green Belt', issuer: 'IASSC', exp: '2030-01-01', status: 'Active' }] },
+  { id: 'SUP-015', name: 'VietFinance Partners', nganh: ['Tài chính'], desc: 'Đơn vị tư vấn tái cấu trúc tài chính và M&A', type: 'Company', services: ['CFO'], pic: 'Ngọc TTB', tax_id: '3434343434', addresses: [{ type: 'Office', address: 'Quận Hoàn Kiếm, Hà Nội', is_primary: true }], assets: [], certs: [] },
+  { id: 'SUP-016', name: 'TechFarm Solutions', nganh: ['Phần mềm nông nghiệp'], desc: 'Phần mềm quản lý nông trại ERP', type: 'Company', services: ['CTO', 'CDO'], pic: 'Khoa Pham', tax_id: '5656565656', addresses: [{ type: 'Office', address: 'Quận Tân Bình, TP.HCM', is_primary: true }], assets: [], certs: [] },
+  { id: 'SUP-017', name: 'Vũ Minh Tuấn (CMO)', nganh: ['FMCG'], desc: 'Chiến lược gia định vị thương hiệu', type: 'Freelancer', services: ['CMO'], pic: 'Phong Nguyen', tax_id: '7878787878', addresses: [{ type: 'Office', address: 'Quận 2, TP.HCM', is_primary: true }], assets: [], certs: [] },
+  { id: 'SUP-018', name: 'SmartLogistics VN', nganh: ['Vận tải'], desc: 'Giao nhận kho vận và chuỗi cung ứng lạnh', type: 'Company', services: ['CPO', 'CTO'], pic: 'Vi Thai', tax_id: '9090909090', addresses: [{ type: 'Warehouse', address: 'KCN Cát Lái, TP.HCM', is_primary: true }], assets: [{ name: 'Bãi xe lạnh Cát Lái', area: '10000 m²', product: 'Vận tải', location: 'TP.HCM' }], certs: [] },
+  { id: 'SUP-019', name: 'NextGen Media', nganh: ['Truyền thông'], desc: 'Sản xuất nội dung media, quảng cáo digital', type: 'Company', services: ['CMO'], pic: 'Ngọc TTB', tax_id: '0101010101', addresses: [{ type: 'Office', address: 'Quận Phú Nhuận, TP.HCM', is_primary: true }], assets: [], certs: [] },
+  { id: 'SUP-020', name: 'Bùi Anh Tuấn (CTO)', nganh: ['Công nghệ'], desc: 'Chuyên gia tư vấn kiến trúc hệ thống đám mây', type: 'Freelancer', services: ['CTO'], pic: 'Khoa Pham', tax_id: '2323232323', addresses: [{ type: 'Office', address: 'Quận 3, TP.HCM', is_primary: true }], assets: [], certs: [{ name: 'AWS Certified Solutions Architect', issuer: 'Amazon', exp: '2026-08-20', status: 'Active' }] }
 ];
 
 let employees = [
@@ -14935,7 +14852,7 @@ function nav(el, id) {
     tpls: ''
   }[pageId] || '';
 
-  ({dash:rDash,custs:rC,suppliers:rS,projs:rP,tix:rT,emps:rE,settings:rSettings,smperf:rSMPerf,docs:rDocs,tpls:renderTemplates})[pageId]?.();
+  ({dash:rDash,custs:rC,suppliers:rS,projs:rP,tix:rT,emps:rE,settings:rSettings,smperf:rSMPerf,docs:rDocs,tpls:renderTemplates,drive:rDrive})[pageId]?.();
   
   if (tabId) {
     const tabBtn = document.querySelector(`.tabb[onclick*="${tabId}"]`);
@@ -15900,64 +15817,68 @@ function openTix(id) {
       </div>
       <span class="xb" onclick="closeM()">×</span>
     </div>
-    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:11px">
-      <span class="pill ${c1c(t.c1)}">${t.c1}</span>
-      <span class="pill ${stc(t.st)}">${t.st}</span>
-      <span class="ng-tag">${t.ng}</span>
-      ${t.parent_id?`<span class="tix-child-badge">Sub-ticket</span>`:''}
-      ${children.length>0?`<span class="tix-child-badge">${children.length} sub-ticket</span>`:''}
-    </div>
-
-    <div class="card" style="margin-bottom:11px">
-      <div class="dr"><span class="dl">Mã ticket</span><span style="font-family:monospace;font-size:10px">${t.id}</span></div>
-      <div class="dr"><span class="dl">Khách hàng</span><span>${cln(t.cid)}</span></div>
-      <div class="dr"><span class="dl">Dự án / SE</span><span style="font-size:10px;text-align:right;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${pjn(t.pid)}</span></div>
-      <div class="dr"><span class="dl">Cat.2 — Dịch vụ</span><span style="font-size:10px;text-align:right;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.c2}</span></div>
-      <div class="dr"><span class="dl">PIC</span><span>${t.pic}</span></div>
-      <div class="dr"><span class="dl">Due date</span><span>${t.due}</span></div>
-      <div class="dr"><span class="dl">Tiến độ</span><span style="font-weight:500;color:${t.pct===100?'#0F6E56':'#185FA5'}">${t.pct}%</span></div>
-    </div>
-
-    <div class="fsec">
-      <div class="fsec-t">🔗 Quan hệ ticket</div>
-
-      <div style="margin-bottom:9px">
-        <div class="fl" style="margin-bottom:4px">Parent ticket (ticket cha)</div>
-        ${t.parent_id
-          ? `<div style="display:flex;align-items:center;gap:7px;padding:5px 8px;background:var(--bg2);border-radius:6px;font-size:11px">
-              <span style="font-size:10px;color:var(--tx2)">${t.parent_id}</span>
-              <span style="flex:1;font-weight:500">${parentT?parentT.title:'(không tìm thấy)'}</span>
-              <button onclick="unlinkParent('${t.id}')" style="font-size:9px;padding:2px 7px;border-radius:5px;border:0.5px solid var(--bd2);background:var(--bg);color:#A32D2D;cursor:pointer">Gỡ parent</button>
-            </div>`
-          : `<div style="display:flex;gap:6px;align-items:center">
-              <select class="fi" id="sel-parent" style="flex:1">
-                <option value="">— Không có parent —</option>
-                ${candidates.map(c=>`<option value="${c.id}">${c.id} — ${c.title.slice(0,50)}</option>`).join('')}
-              </select>
-              <button class="btn bp" style="font-size:10px;padding:4px 10px;white-space:nowrap" onclick="setParent('${t.id}')">Gán</button>
-            </div>`
-        }
+    <div class="db">
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px">
+        <span class="pill ${c1c(t.c1)}">${t.c1}</span>
+        <span class="pill ${stc(t.st)}">${t.st}</span>
+        <span class="ng-tag">${t.ng}</span>
+        ${t.parent_id?`<span class="tix-child-badge">Sub-ticket</span>`:''}
+        ${children.length>0?`<span class="tix-child-badge">${children.length} sub-ticket</span>`:''}
       </div>
 
-      <div>
-        <div class="fl" style="margin-bottom:4px">Sub-tickets (${children.length})</div>
-        ${children.length>0
-          ? `<div style="border:0.5px solid var(--bd);border-radius:6px;padding:2px 8px">${childRows}</div>`
-          : `<div style="font-size:11px;color:var(--tx2);padding:4px 0">Chưa có sub-ticket</div>`}
-        <button class="btn" style="font-size:10px;margin-top:6px;width:100%" onclick="openAddSubTix('${t.id}')">+ Thêm sub-ticket</button>
+      <div class="card" style="margin-bottom:20px">
+        <div class="dr"><span class="dl">Mã ticket</span><span style="font-family:monospace;font-size:10px">${t.id}</span></div>
+        <div class="dr"><span class="dl">Khách hàng</span><span>${cln(t.cid)}</span></div>
+        <div class="dr"><span class="dl">Dự án / SE</span><span style="font-size:10px;text-align:right;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${pjn(t.pid)}</span></div>
+        <div class="dr"><span class="dl">Cat.2 — Dịch vụ</span><span style="font-size:10px;text-align:right;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.c2}</span></div>
+        <div class="dr"><span class="dl">PIC</span><span>${t.pic}</span></div>
+        <div class="dr"><span class="dl">Due date</span><span>${t.due}</span></div>
+        <div class="dr"><span class="dl">Tiến độ</span><span style="font-weight:500;color:${t.pct===100?'#0F6E56':'#185FA5'}">${t.pct}%</span></div>
       </div>
-    </div>
 
-    <div class="fg">
-      <div class="fl">Cập nhật tiến độ</div>
-      <input type="range" min="0" max="100" step="5" value="${t.pct}" id="u-pct" style="width:100%" oninput="document.getElementById('plbl').textContent=this.value+'%'">
-      <div style="font-size:10px;color:var(--tx2);margin-top:2px" id="plbl">${t.pct}%</div>
-    </div>
-    <div class="fg">
-      <div class="fl">Trạng thái</div>
-      <select class="fi" id="u-st" onchange="autoFillPct(this.value)">${['Open','In Progress','Done','Late','Cancelled'].map(s=>`<option ${s===t.st?'selected':''}>${s}</option>`).join('')}</select>
-    </div>
-    <button class="btn bp" style="width:100%;margin-top:4px" onclick="saveTix('${t.id}')">💾 Lưu thay đổi</button>`
+      <div class="fsec" style="margin-bottom:24px; border-top:1px solid var(--app-border); padding-top:16px;">
+        <div class="fsec-t" style="font-size:13px; font-weight:800; color:var(--app-strong); margin-bottom:12px;">🔗 Quan hệ ticket</div>
+
+        <div style="margin-bottom:12px">
+          <div class="fl" style="margin-bottom:4px">Parent ticket (ticket cha)</div>
+          ${t.parent_id
+            ? `<div style="display:flex;align-items:center;gap:7px;padding:8px 12px;background:var(--bg2);border-radius:8px;font-size:12px">
+                <span style="font-size:11px;color:var(--tx2);font-family:monospace">${t.parent_id}</span>
+                <span style="flex:1;font-weight:600;color:var(--app-strong)">${parentT?parentT.title:'(không tìm thấy)'}</span>
+                <button onclick="unlinkParent('${t.id}')" class="btn-sm" style="color:#A32D2D;border-color:#fecaca">Gỡ</button>
+              </div>`
+            : `<div style="display:flex;gap:8px;align-items:center">
+                <select class="fi" id="sel-parent" style="flex:1">
+                  <option value="">— Không có parent —</option>
+                  ${candidates.map(c=>`<option value="${c.id}">${c.id} — ${c.title.slice(0,50)}</option>`).join('')}
+                </select>
+                <button class="btn bp" style="font-size:12px;padding:8px 14px;white-space:nowrap" onclick="setParent('${t.id}')">Gán</button>
+              </div>`
+          }
+        </div>
+
+        <div>
+          <div class="fl" style="margin-bottom:4px">Sub-tickets (${children.length})</div>
+          ${children.length>0
+            ? `<div style="border:1px solid var(--app-border-strong);border-radius:8px;padding:4px 12px;background:#fff">${childRows}</div>`
+            : `<div style="font-size:12px;color:var(--tx2);padding:4px 0">Chưa có sub-ticket</div>`}
+          <button class="btn secondary" style="width:100%;margin-top:8px;justify-content:center" onclick="openAddSubTix('${t.id}')">+ Thêm sub-ticket</button>
+        </div>
+      </div>
+
+      <div class="fg">
+        <div class="fl">Cập nhật tiến độ</div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <input type="range" min="0" max="100" step="5" value="${t.pct}" id="u-pct" style="flex:1" oninput="document.getElementById('plbl').textContent=this.value+'%'">
+          <div style="font-size:14px;font-weight:700;color:var(--app-primary);width:40px;text-align:right" id="plbl">${t.pct}%</div>
+        </div>
+      </div>
+      <div class="fg">
+        <div class="fl">Trạng thái</div>
+        <select class="fi" id="u-st" onchange="autoFillPct(this.value)">${['Open','In Progress','Done','Late','Cancelled'].map(s=>`<option ${s===t.st?'selected':''}>${s}</option>`).join('')}</select>
+      </div>
+      <button class="btn bp" style="width:100%;margin-top:12px;padding:12px;font-size:14px;justify-content:center" onclick="saveTix('${t.id}')">💾 Lưu thay đổi</button>
+    </div>`
   );
 }
 
@@ -15992,27 +15913,29 @@ function openAddSubTix(parentId) {
     <div class="dh">
       <div>
         <div class="dtl">Thêm sub-ticket</div>
-        <div style="font-size:10px;color:var(--tx2);margin-top:2px">↑ Parent: <span class="tix-parent-badge">${parentId} — ${parent.title.slice(0,45)}</span></div>
+        <div style="font-size:12px;color:var(--tx2);margin-top:4px">↑ Parent: <span class="tix-parent-badge">${parentId} — ${parent.title.slice(0,45)}</span></div>
       </div>
       <span class="xb" onclick="closeM()">×</span>
     </div>
-    <div class="note">Sub-ticket kế thừa Dự án, Ngành hàng, Cat.1 từ parent. Chỉ cần điền tiêu đề và dịch vụ cụ thể.</div>
-    <div class="fg"><div class="fl">Tiêu đề sub-ticket *</div><input class="fi" id="sub-title" placeholder="Mô tả task con..."></div>
-    <div class="fg">
-      <div class="fl">Cat.2 — Dịch vụ cụ thể *</div>
-      <select class="fi" id="sub-c2">
-        <option value="">— chọn dịch vụ —</option>
-        ${(CAT2[parent.c1]||[]).map(v=>`<option value="${v}">${v}</option>`).join('')}
-      </select>
-    </div>
-    <div class="fg"><div class="fl">PIC</div>
-      <select class="fi" id="sub-pic">
-        <option value="${parent.pic}">${parent.pic} (kế thừa)</option>
-        ${employees.map(e=>`<option value="${e.name}">${e.name}</option>`).join('')}
-      </select>
-    </div>
-    <div class="fg"><div class="fl">Due date</div><input class="fi" type="date" id="sub-due" value="${parent.due||''}"></div>
-    <button class="btn bp" style="width:100%;margin-top:4px" onclick="addSubTix('${parentId}')">Tạo sub-ticket</button>`
+    <div class="db">
+      <div class="note" style="margin-bottom:20px;padding:12px;background:var(--app-blue-light);color:var(--app-blue);border-radius:8px;font-size:13px">Sub-ticket kế thừa Dự án, Ngành hàng, Cat.1 từ parent. Chỉ cần điền tiêu đề và dịch vụ cụ thể.</div>
+      <div class="fg"><div class="fl">Tiêu đề sub-ticket *</div><input class="fi" id="sub-title" placeholder="Mô tả task con..."></div>
+      <div class="fg">
+        <div class="fl">Cat.2 — Dịch vụ cụ thể *</div>
+        <select class="fi" id="sub-c2">
+          <option value="">— chọn dịch vụ —</option>
+          ${(CAT2[parent.c1]||[]).map(v=>`<option value="${v}">${v}</option>`).join('')}
+        </select>
+      </div>
+      <div class="fg"><div class="fl">PIC</div>
+        <select class="fi" id="sub-pic">
+          <option value="${parent.pic}">${parent.pic} (kế thừa)</option>
+          ${employees.map(e=>`<option value="${e.name}">${e.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="fg"><div class="fl">Due date</div><input class="fi" type="date" id="sub-due" value="${parent.due||''}"></div>
+      <button class="btn bp" style="width:100%;margin-top:12px;padding:12px;font-size:14px;justify-content:center" onclick="addSubTix('${parentId}')">Tạo sub-ticket</button>
+    </div>`
   );
 }
 
@@ -16041,61 +15964,62 @@ function openAddProj(existingPid) {
   if(existingPid) { openApplyTemplate(existingPid); return; }
   showDrawer(`
     <div class="dh"><div class="dtl">Thêm dự án mới</div><span class="xb" onclick="closeM()">×</span></div>
-    <div class="fg"><div class="fl">Tên dự án *</div><input class="fi" id="pn" placeholder="Tên dự án..."></div>
-    <div class="fg">
-      <div class="fl">Khách hàng *</div>
-      <select class="fi" id="pc">${[{id:'',name:'— chọn —'},...customers].map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select>
-    </div>
-    <div class="fg">
-      <div class="fl">Ngành hàng</div>
-      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px">${NGANH.map(n=>`<label style="display:flex;align-items:center;gap:3px;font-size:11px;cursor:pointer"><input type="checkbox" value="${n}" class="ngcb"> ${n}</label>`).join('')}</div>
-    </div>
-    <div class="fg"><div class="fl">SM / PIC phụ trách</div>
-      <select class="fi" id="ppic">
-        <option value="">— chọn —</option>
-        ${employees.map(e=>`<option value="${e.name}">${e.name} — ${e.role}</option>`).join('')}
-      </select>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px" class="fg">
-      <div>
-        <div class="fl">Cat.1 — Nhóm dịch vụ *</div>
-        <select class="fi" id="pc1" onchange="popPC2()">
-          <option value="">— chọn —</option>
-          ${Object.keys(CAT2).map(k=>`<option value="${k}">${k}</option>`).join('')}
-        </select>
-      </div>
-      <div>
-        <div class="fl">Cat.2 — Dịch vụ cụ thể *</div>
-        <select class="fi" id="pc2"><option value="">— chọn Cat.1 trước —</option></select>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px" class="fg">
-      <div><div class="fl">Ngày bắt đầu</div><input class="fi" type="date" id="psd"></div>
-      <div><div class="fl">Ngày kết thúc</div><input class="fi" type="date" id="ped"></div>
-    </div>
-    <div class="fsec">
-      <div class="fsec-t">🗂 Bộ template công việc</div>
+    <div class="db">
+      <div class="fg"><div class="fl">Tên dự án *</div><input class="fi" id="pn" placeholder="Tên dự án..."></div>
       <div class="fg">
-        <div class="fl" style="margin-bottom:5px">Chọn template (tuỳ chọn — có thể gán sau)</div>
-        <select class="fi" id="p-tpl">
-          <option value="">— Không dùng template —</option>
-          ${workflowTemplates.map(t=>`<option value="${t.id}">${t.name} (${t.phases.length} phases · ${t.c1.join('/')})</option>`).join('')}
+        <div class="fl">Khách hàng *</div>
+        <select class="fi" id="pc">${[{id:'',name:'— chọn —'},...customers].map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select>
+      </div>
+      <div class="fg">
+        <div class="fl">Ngành hàng</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${NGANH.map(n=>`<label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;padding:4px 8px;border:1px solid var(--app-border);border-radius:6px;background:var(--app-surface)"><input type="checkbox" value="${n}" class="ngcb"> ${n}</label>`).join('')}</div>
+      </div>
+      <div class="fg"><div class="fl">SM / PIC phụ trách</div>
+        <select class="fi" id="ppic">
+          <option value="">— chọn —</option>
+          ${employees.map(e=>`<option value="${e.name}">${e.name} — ${e.role}</option>`).join('')}
         </select>
       </div>
-      <div id="tpl-preview" style="margin-top:6px"></div>
-    </div>
-    <script>
-      document.getElementById('p-tpl').addEventListener('change',function(){
-        const tpl = workflowTemplates.find(t=>t.id===this.value);
-        const el = document.getElementById('tpl-preview');
-        if(!tpl){el.innerHTML='';return;}
-        el.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:3px;padding:6px 0">'+
-          tpl.phases.map(ph=>'<span style="font-size:9px;padding:1px 6px;background:var(--bg2);border-radius:4px;color:var(--tx2)">'+ph.order+'. '+ph.title.slice(0,28)+'</span>').join('')+
-        '</div>';
-      });
-    <\/script>
-    <button class="btn bp" style="width:100%;margin-top:4px" onclick="addProj()">Tạo dự án</button>`
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="fg">
+        <div>
+          <div class="fl">Cat.1 — Nhóm dịch vụ *</div>
+          <select class="fi" id="pc1" onchange="popPC2()">
+            <option value="">— chọn —</option>
+            ${Object.keys(CAT2).map(k=>`<option value="${k}">${k}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <div class="fl">Cat.2 — Dịch vụ cụ thể *</div>
+          <select class="fi" id="pc2"><option value="">— chọn Cat.1 trước —</option></select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="fg">
+        <div><div class="fl">Ngày bắt đầu</div><input class="fi" type="date" id="psd"></div>
+        <div><div class="fl">Ngày kết thúc</div><input class="fi" type="date" id="ped"></div>
+      </div>
+      <div class="fsec" style="margin-top:24px;border-top:1px solid var(--app-border);padding-top:16px">
+        <div class="fsec-t" style="font-size:14px;font-weight:800;color:var(--app-strong);margin-bottom:12px">🗂 Bộ template công việc</div>
+        <div class="fg">
+          <div class="fl" style="margin-bottom:6px">Chọn template (tuỳ chọn — có thể gán sau)</div>
+          <select class="fi" id="p-tpl" onchange="previewTpl(this.value)">
+            <option value="">— Không dùng template —</option>
+            ${workflowTemplates.map(t=>`<option value="${t.id}">${t.name} (${t.phases.length} phases · ${t.c1.join('/')})</option>`).join('')}
+          </select>
+        </div>
+        <div id="tpl-preview" style="margin-top:8px"></div>
+      </div>
+      <button class="btn bp" style="width:100%;margin-top:16px;padding:12px;font-size:14px;justify-content:center" onclick="addProj()">Tạo dự án</button>
+    </div>`
   );
+}
+
+function previewTpl(val) {
+  const tpl = workflowTemplates.find(t=>t.id===val);
+  const el = document.getElementById('tpl-preview');
+  if(!tpl){el.innerHTML='';return;}
+  el.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:6px;padding:8px 0">'+
+    tpl.phases.map(ph=>'<span style="font-size:11px;padding:4px 8px;background:var(--app-surface-subtle);border-radius:6px;color:var(--app-strong);font-weight:600">'+ph.order+'. '+ph.title.slice(0,35)+'</span>').join('')+
+  '</div>';
 }
 
 function popPC2() {
@@ -16157,39 +16081,45 @@ function addProj() {
 function openAddTix() {
   showDrawer(`
     <div class="dh"><div class="dtl">Thêm ticket mới</div><span class="xb" onclick="closeM()">×</span></div>
-    <div class="note">Chọn Dự án → tự gợi ý Ngành hàng. Chọn Cat.1 → Cat.2 tự populate.</div>
-    <div class="fg"><div class="fl">Tiêu đề *</div><input class="fi" id="nt" placeholder="Mô tả task..."></div>
-    <div class="fg">
-      <div class="fl">Dự án *</div>
-      <select class="fi" id="np" onchange="onPrj()">
-        <option value="">— chọn dự án —</option>
-        ${projects.map(p=>`<option value="${p.id}">[${cln(p.cid)}] ${p.name}</option>`).join('')}
-      </select>
-    </div>
-    <div class="fg">
-      <div class="fl">Ngành hàng *</div>
-      <select class="fi" id="nng"><option value="">— chọn —</option>${NGANH.map(n=>`<option>${n}</option>`).join('')}</select>
-    </div>
-    <div class="fg">
-      <div class="fl">Category 1 — Nhóm giải pháp *</div>
-      <select class="fi" id="nc1" onchange="popC2n()">
-        <option value="">— chọn —</option><option>CFO</option><option>CTO</option><option>CPO</option><option>CMO</option><option>CDO</option><option>Internal</option>
-      </select>
-    </div>
-    <div class="fg">
-      <div class="fl">Category 2 — Dịch vụ cụ thể *</div>
-      <select class="fi" id="nc2"><option value="">— chọn Cat.1 trước —</option></select>
-    </div>
-    <div class="fg"><div class="fl">PIC</div><input class="fi" id="npc" placeholder="Người phụ trách"></div>
-    <div class="fg"><div class="fl">Due date</div><input class="fi" type="date" id="ndd"></div>
-    <div class="fg">
-      <div class="fl">Parent ticket (tùy chọn)</div>
-      <select class="fi" id="n-parent">
-        <option value="">— Không có (ticket độc lập) —</option>
-        ${tickets.filter(t=>!t.parent_id).map(t=>`<option value="${t.id}">${t.id} — ${t.title.slice(0,50)}</option>`).join('')}
-      </select>
-    </div>
-    <button class="btn bp" style="width:100%;margin-top:4px" onclick="addTix()">Tạo ticket</button>`
+    <div class="db">
+      <div class="note" style="margin-bottom:20px;padding:12px;background:var(--app-blue-light);color:var(--app-blue);border-radius:8px;font-size:13px">Chọn Dự án → tự gợi ý Ngành hàng. Chọn Cat.1 → Cat.2 tự populate.</div>
+      <div class="fg"><div class="fl">Tiêu đề *</div><input class="fi" id="nt" placeholder="Mô tả task..."></div>
+      <div class="fg">
+        <div class="fl">Dự án *</div>
+        <select class="fi" id="np" onchange="onPrj()">
+          <option value="">— chọn dự án —</option>
+          ${projects.map(p=>`<option value="${p.id}">[${cln(p.cid)}] ${p.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="fg">
+        <div class="fl">Ngành hàng *</div>
+        <select class="fi" id="nng"><option value="">— chọn —</option>${NGANH.map(n=>`<option>${n}</option>`).join('')}</select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="fg">
+        <div>
+          <div class="fl">Category 1 — Nhóm giải pháp *</div>
+          <select class="fi" id="nc1" onchange="popC2n()">
+            <option value="">— chọn —</option><option>CFO</option><option>CTO</option><option>CPO</option><option>CMO</option><option>CDO</option><option>Internal</option>
+          </select>
+        </div>
+        <div>
+          <div class="fl">Category 2 — Dịch vụ cụ thể *</div>
+          <select class="fi" id="nc2"><option value="">— chọn Cat.1 trước —</option></select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="fg">
+        <div><div class="fl">PIC</div><input class="fi" id="npc" placeholder="Người phụ trách"></div>
+        <div><div class="fl">Due date</div><input class="fi" type="date" id="ndd"></div>
+      </div>
+      <div class="fg" style="margin-top:24px;border-top:1px solid var(--app-border);padding-top:16px">
+        <div class="fl">Parent ticket (tùy chọn)</div>
+        <select class="fi" id="n-parent">
+          <option value="">— Không có (ticket độc lập) —</option>
+          ${tickets.filter(t=>!t.parent_id).map(t=>`<option value="${t.id}">${t.id} — ${t.title.slice(0,50)}</option>`).join('')}
+        </select>
+      </div>
+      <button class="btn bp" style="width:100%;margin-top:16px;padding:12px;font-size:14px;justify-content:center" onclick="addTix()">Tạo ticket</button>
+    </div>`
   );
 }
 
@@ -16411,11 +16341,13 @@ function renderEmps() {
 function openAddEmp() {
   const depts = ['CFO','CTO','CPO','CMO','CDO','PMO','Digital','CD','SC','KYP','3S','Supply Chain'];
   showDrawer(`<div class="dh"><div class="dtl">Thêm nhân viên</div><span class="xb" onclick="closeM()">×</span></div>
-    <div class="fg"><div class="fl">Tên ngắn *</div><input class="fi" id="en" placeholder="Son Dang"></div>
-    <div class="fg"><div class="fl">Họ tên đầy đủ</div><input class="fi" id="ef" placeholder="Ngoc Son Dang"></div>
-    <div class="fg"><div class="fl">Phòng ban</div><select class="fi" id="ed">${depts.map(d => `<option>${d}</option>`).join('')}</select></div>
-    <div class="fg"><div class="fl">Chức vụ</div><input class="fi" id="er" placeholder="Service Manager"></div>
-    <button class="btn bp" style="width:100%" onclick="saveEmp()">Lưu nhân viên</button>`);
+    <div class="db">
+      <div class="fg"><div class="fl">Tên ngắn *</div><input class="fi" id="en" placeholder="Son Dang"></div>
+      <div class="fg"><div class="fl">Họ tên đầy đủ</div><input class="fi" id="ef" placeholder="Ngoc Son Dang"></div>
+      <div class="fg"><div class="fl">Phòng ban</div><select class="fi" id="ed">${depts.map(d => `<option>${d}</option>`).join('')}</select></div>
+      <div class="fg"><div class="fl">Chức vụ</div><input class="fi" id="er" placeholder="Service Manager"></div>
+      <button class="btn bp" style="width:100%;margin-top:16px;padding:12px;font-size:14px;justify-content:center" onclick="saveEmp()">Lưu nhân viên</button>
+    </div>`);
 }
 function saveEmp() {
   const n = document.getElementById('en').value.trim(); if (!n) return;
@@ -16425,17 +16357,19 @@ function saveEmp() {
 function editEmp(id) {
   const e = employees.find(x => x.id === id); if (!e) return;
   showDrawer(`<div class="dh"><div class="dtl">${e.name}</div><span class="xb" onclick="closeM()">×</span></div>
-    <div class="fg"><div class="fl">Tên ngắn</div><input class="fi" id="en2" value="${e.name}"></div>
-    <div class="fg"><div class="fl">Họ tên</div><input class="fi" id="ef2" value="${e.full}"></div>
-    <div class="fg"><div class="fl">Phòng ban</div><input class="fi" id="ed2" value="${e.dept}"></div>
-    <div class="fg"><div class="fl">Chức vụ</div><input class="fi" id="er2" value="${e.role}"></div>
-    <div class="fg"><div class="fl">Trạng thái</div><select class="fi" id="es2">
-      <option value="active" ${e.st !== 'inactive' ? 'selected' : ''}>Active</option>
-      <option value="inactive" ${e.st === 'inactive' ? 'selected' : ''}>Inactive</option>
-    </select></div>
-    <div style="display:flex;gap:6px;margin-top:4px">
-      <button class="btn bp" style="flex:1" onclick="updateEmp('${e.id}')">Lưu</button>
-      <button class="mbtn" style="color:#A32D2D" onclick="delEmp('${e.id}')">Xoá</button>
+    <div class="db">
+      <div class="fg"><div class="fl">Tên ngắn</div><input class="fi" id="en2" value="${e.name}"></div>
+      <div class="fg"><div class="fl">Họ tên</div><input class="fi" id="ef2" value="${e.full}"></div>
+      <div class="fg"><div class="fl">Phòng ban</div><input class="fi" id="ed2" value="${e.dept}"></div>
+      <div class="fg"><div class="fl">Chức vụ</div><input class="fi" id="er2" value="${e.role}"></div>
+      <div class="fg"><div class="fl">Trạng thái</div><select class="fi" id="es2">
+        <option value="active" ${e.st !== 'inactive' ? 'selected' : ''}>Active</option>
+        <option value="inactive" ${e.st === 'inactive' ? 'selected' : ''}>Inactive</option>
+      </select></div>
+      <div style="display:flex;gap:12px;margin-top:24px">
+        <button class="btn bp" style="flex:1;padding:12px;font-size:14px;justify-content:center" onclick="updateEmp('${e.id}')">Lưu</button>
+        <button class="btn secondary" style="color:#A32D2D;padding:12px;font-size:14px;justify-content:center" onclick="delEmp('${e.id}')">Xoá</button>
+      </div>
     </div>`);
 }
 function updateEmp(id) {
@@ -18731,15 +18665,39 @@ function openKPIDrilldown(metric) {
       break;
       
     case 'engagements':
-      title = 'Engagements by Stage';
-      const byStage = {};
-      projects.forEach(p => byStage[p.se_stage] = (byStage[p.se_stage] || 0) + 1);
+      title = 'Engagements by Stage & Service';
+      const stages = {};
+      const cxos = ['CMO', 'CDO', 'CTO', 'CPO', 'CFO'];
+      
+      projects.forEach(p => {
+        const stg = p.se_stage || 'Unknown';
+        if(!stages[stg]) {
+           stages[stg] = { total: 0, CMO: 0, CDO: 0, CTO: 0, CPO: 0, CFO: 0, Other: 0 };
+        }
+        stages[stg].total++;
+        if(cxos.includes(p.c1)) {
+           stages[stg][p.c1]++;
+        } else {
+           stages[stg].Other++;
+        }
+      });
+      
       content = `<div class="wr-chart-card">
-        <table class="wr-table">
-          <thead><tr><th>Stage</th><th>Count</th></tr></thead>
+        <table class="wr-table" style="text-align:center">
+          <thead>
+            <tr>
+              <th style="text-align:left">Stage</th>
+              <th>Total</th>
+              ${cxos.map(c => `<th>${c}</th>`).join('')}
+            </tr>
+          </thead>
           <tbody>
-            ${Object.entries(byStage).sort((a,b)=>b[1]-a[1]).map(([stage, count]) => 
-              `<tr><td class="col-label">${stage}</td><td>${count}</td></tr>`
+            ${Object.entries(stages).sort((a,b)=>b[1].total-a[1].total).map(([stage, counts]) => 
+              `<tr>
+                <td class="col-label" style="text-align:left">${stage}</td>
+                <td style="font-weight:700;color:var(--app-primary)">${counts.total}</td>
+                ${cxos.map(c => `<td>${counts[c] || 0}</td>`).join('')}
+              </tr>`
             ).join('')}
           </tbody>
         </table>
@@ -18763,6 +18721,69 @@ function openKPIDrilldown(metric) {
           </tbody>
         </table>
       </div>`;
+      break;
+
+    case 'ar':
+      title = 'Accounts Receivable Overview';
+      const fmt = (n) => (n/1e9).toFixed(2);
+      const sortedByAR = [...arData].sort((a, b) => b.totalAR - a.totalAR);
+      const top3Highest = sortedByAR.slice(0, 3);
+      const top3Lowest = [...arData].filter(x => x.totalAR > 0).sort((a, b) => a.totalAR - b.totalAR).slice(0, 3);
+      
+      content = `
+        <div style="display:flex; flex-direction:column; gap:24px; padding-top:8px">
+          <div class="wr-chart-card" style="box-shadow:none; padding:0">
+            <h3 style="margin-bottom:12px; font-size:14px; font-weight:600; color:#A32D2D">Top 3 Nợ Nhiều Nhất</h3>
+            <table class="wr-table" style="text-align:right">
+              <thead><tr><th style="text-align:left">Customer</th><th>Total AR (VND)</th></tr></thead>
+              <tbody>
+                ${top3Highest.map(x => `<tr><td class="col-label" style="text-align:left">${x.customerName}</td><td style="font-weight:600">${fmt(x.totalAR)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="wr-chart-card" style="box-shadow:none; padding:0">
+            <h3 style="margin-bottom:12px; font-size:14px; font-weight:600; color:#0F6E56">Top 3 Nợ Ít Nhất</h3>
+            <table class="wr-table" style="text-align:right">
+              <thead><tr><th style="text-align:left">Customer</th><th>Total AR (VND)</th></tr></thead>
+              <tbody>
+                ${top3Lowest.map(x => `<tr><td class="col-label" style="text-align:left">${x.customerName}</td><td style="font-weight:600">${fmt(x.totalAR)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      break;
+
+    case 'pipeline':
+      title = 'Pipeline Overview';
+      const fmtPipe = (n) => (n/1e9).toFixed(2);
+      const activePipe = projects.filter(p => p.pipeline > 0);
+      const sortedByPipe = [...activePipe].sort((a, b) => b.pipeline - a.pipeline);
+      const top3PipeHighest = sortedByPipe.slice(0, 3);
+      const top3PipeLowest = [...activePipe].sort((a, b) => a.pipeline - b.pipeline).slice(0, 3);
+      
+      content = `
+        <div style="display:flex; flex-direction:column; gap:24px; padding-top:8px">
+          <div class="wr-chart-card" style="box-shadow:none; padding:0">
+            <h3 style="margin-bottom:12px; font-size:14px; font-weight:600; color:#A32D2D">Top 3 Pipeline Cao Nhất</h3>
+            <table class="wr-table" style="text-align:right">
+              <thead><tr><th style="text-align:left">Project</th><th>Pipeline (B VND)</th></tr></thead>
+              <tbody>
+                ${top3PipeHighest.map(x => `<tr><td class="col-label" style="text-align:left">${x.name}</td><td style="font-weight:600">${fmtPipe(x.pipeline)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="wr-chart-card" style="box-shadow:none; padding:0">
+            <h3 style="margin-bottom:12px; font-size:14px; font-weight:600; color:#0F6E56">Top 3 Pipeline Thấp Nhất</h3>
+            <table class="wr-table" style="text-align:right">
+              <thead><tr><th style="text-align:left">Project</th><th>Pipeline (B VND)</th></tr></thead>
+              <tbody>
+                ${top3PipeLowest.map(x => `<tr><td class="col-label" style="text-align:left">${x.name}</td><td style="font-weight:600">${fmtPipe(x.pipeline)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
       break;
   }
   
@@ -19119,15 +19140,14 @@ function rS() {
   initSel('sng', NGANH, x=>x, x=>x);
   const s = (document.getElementById('ss').value||'').toLowerCase();
   const ng = document.getElementById('sng').value;
-  const grp = document.getElementById('sgrp').value;
+  const tType = document.getElementById('stype').value;
   const tab = document.querySelector('.stab.active')?.dataset?.tab || 'all';
   
   document.getElementById('slist').innerHTML = suppliers.filter(sp => {
     if(s && !sp.name.toLowerCase().includes(s)) return false;
     if(ng && !sp.nganh.includes(ng)) return false;
-    if(grp && sp.supplier_group !== grp) return false;
-    if(tab === 'outsource') return sp.supplier_group === 'Outsource';
-    if(tab === 'other') return sp.supplier_group === 'Other';
+    if(tType && sp.type !== tType) return false;
+    if(tab !== 'all' && (!sp.services || !sp.services.includes(tab))) return false;
     return true;
   }).map(sp => {
     const pts = projects.filter(p=>p.supplier_id===sp.id);
@@ -19135,15 +19155,15 @@ function rS() {
     const done = tix.filter(t=>t.st==='Done').length;
     const late = tix.filter(t=>t.st==='Late').length;
     const avgPct = tix.length ? Math.round(tix.reduce((a,t)=>a+t.pct,0)/tix.length) : 0;
-    const ini = sp.name.split(' ').slice(-2).map(w=>w[0]).join('').slice(0,2);
-    const grpCls = sp.supplier_group==='Outsource'?'p-grpB':'p-grpC';
+    const grpCls = sp.type==='Company'?'p-grpB':'p-grpC';
     
     return `<tr onclick="openS('${sp.id}')">
       <td style="min-width:200px">
         <div style="font-size:14px;font-weight:700;color:var(--app-strong);margin-bottom:2px">${sp.name}</div>
         <div style="font-size:11px;color:var(--app-label);line-height:1.4">${sp.desc.slice(0,60)}...</div>
       </td>
-      <td><span class="pill ${grpCls}">${sp.supplier_group}</span></td>
+      <td><span class="pill ${grpCls}">${sp.type}</span></td>
+      <td><div style="display:flex;gap:4px;flex-wrap:wrap">${(sp.services||[]).map(sv=>`<span class="pill" style="background:var(--bg2);color:var(--app-primary);font-weight:600">${sv}</span>`).join('')}</div></td>
       <td><div style="display:flex;gap:4px;flex-wrap:wrap">${sp.nganh.map(n=>`<span class="ng-tag">${n}</span>`).join('')}</div></td>
       <td style="font-size:12px;color:var(--app-label);white-space:nowrap">${sp.pic||'—'}</td>
       <td>
@@ -19328,56 +19348,68 @@ function s360tab(btn, tid) {
 
 function addSupplier() {
   showDrawer(`
-    <div class="dh">
-      <div>Thêm Supplier mới</div>
-      <span class="xb" onclick="closeM()">×</span>
+    <div class="dh"><div class="dtl">Thêm Supplier mới</div><span class="xb" onclick="closeM()">×</span></div>
+    <div class="db">
+      <div class="fg">
+        <label class="fl">Tên supplier *</label>
+        <input id="sp-name" class="fi" placeholder="VD: Nhà máy đóng gói XYZ">
+      </div>
+      <div class="fg">
+        <label class="fl">Mô tả</label>
+        <textarea id="sp-desc" class="fi" rows="2" placeholder="Mô tả ngắn gọn về supplier"></textarea>
+      </div>
+      <div class="fg">
+        <label class="fl">Loại Supplier *</label>
+        <select id="sp-type" class="fi">
+          <option value="Company">Company</option>
+          <option value="Freelancer">Freelancer</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label class="fl">Dịch vụ cung cấp</label>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;padding:8px 0;font-size:14px;color:var(--app-strong)">
+           <label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" name="sp-srv" value="CMO"> CMO</label>
+           <label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" name="sp-srv" value="CDO"> CDO</label>
+           <label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" name="sp-srv" value="CTO"> CTO</label>
+           <label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" name="sp-srv" value="CPO"> CPO</label>
+           <label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" name="sp-srv" value="CFO"> CFO</label>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Mã số thuế</label>
+        <input id="sp-tax" class="fi" placeholder="VD: 0123456789">
+      </div>
+      <div class="fg">
+        <label class="fl">PIC</label>
+        <select id="sp-pic" class="fi">
+          <option value="">Chọn PIC...</option>
+          ${employees.map(e=>`<option>${e.name}</option>`).join('')}
+        </select>
+      </div>
+      <button class="btn bp" onclick="saveSupplier()" style="width:100%;margin-top:16px;padding:12px;font-size:14px;justify-content:center">💾 Lưu supplier</button>
     </div>
-    <div class="fg">
-      <label class="fl">Tên supplier *</label>
-      <input id="sp-name" class="fi" placeholder="VD: Nhà máy đóng gói XYZ">
-    </div>
-    <div class="fg">
-      <label class="fl">Mô tả</label>
-      <textarea id="sp-desc" class="fi" rows="2" placeholder="Mô tả ngắn gọn về supplier"></textarea>
-    </div>
-    <div class="fg">
-      <label class="fl">Supplier Group *</label>
-      <select id="sp-group" class="fi">
-        <option value="Outsource">Outsource</option>
-        <option value="Other">Other</option>
-      </select>
-    </div>
-    <div class="fg">
-      <label class="fl">Mã số thuế</label>
-      <input id="sp-tax" class="fi" placeholder="VD: 0123456789">
-    </div>
-    <div class="fg">
-      <label class="fl">PIC</label>
-      <select id="sp-pic" class="fi">
-        <option value="">Chọn PIC...</option>
-        ${employees.map(e=>`<option>${e.name}</option>`).join('')}
-      </select>
-    </div>
-    <button class="btn bp" onclick="saveSupplier()" style="width:100%">💾 Lưu supplier</button>
   `);
 }
 
 function saveSupplier() {
   const name = document.getElementById('sp-name').value.trim();
   const desc = document.getElementById('sp-desc').value.trim();
-  const group = document.getElementById('sp-group').value;
+  const type = document.getElementById('sp-type').value;
   const tax = document.getElementById('sp-tax').value.trim();
   const pic = document.getElementById('sp-pic').value;
   
+  const srvBoxes = document.querySelectorAll('input[name="sp-srv"]:checked');
+  const services = Array.from(srvBoxes).map(cb => cb.value);
+  
   if(!name) { alert('⚠️ Vui lòng nhập tên supplier'); return; }
-  if(!group) { alert('⚠️ Vui lòng chọn Supplier Group'); return; }
   
   const newId = 'SUP-' + String(suppliers.length + 1).padStart(3, '0');
-  suppliers.push({
+  suppliers.unshift({
     id: newId,
     name: name,
     desc: desc,
-    supplier_group: group,
+    type: type,
+    services: services,
     tax_id: tax,
     pic: pic,
     nganh: [],
@@ -19514,13 +19546,13 @@ function openDocPreview(url, title) {
   document.getElementById('doc-preview-title').textContent = title || 'Document Preview';
   const c = document.getElementById('doc-preview-content');
   
-  // mock image or pdf if the url is a random non-file url
+  // fallback to mock image if the url is a random non-file url
   let previewUrl = url;
   if (!url.match(/\.(jpeg|jpg|gif|png|pdf)$/i)) {
     const mockImgs = [
-       'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80&w=800',
-       'https://images.unsplash.com/photo-1618044733300-9472054094ee?auto=format&fit=crop&q=80&w=800',
-       'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
+       'nda_sample.png',
+       'contract_sample.png',
+       'invoice_sample.png'
     ];
     previewUrl = mockImgs[Math.floor(Math.random()*mockImgs.length)];
   }
@@ -19548,12 +19580,9 @@ function prepareDriveData() {
       if(d.signed || d.file) {
         // give it a mock file if none exists
         if(!d.file || d.file.includes('mock')) {
-           const mocks = [
-             'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-             'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80&w=800',
-             'https://images.unsplash.com/photo-1618044733300-9472054094ee?auto=format&fit=crop&q=80&w=800'
-           ];
-           d.file = mocks[Math.floor(Math.random()*mocks.length)];
+           if(dtKey === 'nda') d.file = 'nda_sample.png';
+           else if(dtKey === 'invoice' || dtKey === 'receipt') d.file = 'invoice_sample.png';
+           else d.file = 'contract_sample.png';
         }
         
         const typeInfo = DOC_TYPES.find(x=>x.key===dtKey) || {label:dtKey, icon:'📄'};
@@ -19615,7 +19644,7 @@ function rDrive() {
     return `<div class="fh-datacard" style="cursor:pointer;transition:all 0.2s" onclick="openDocPreview('${d.file}', '${d.pname} - ${d.typeLabel}')" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='none';this.style.boxShadow='var(--app-shadow)'">
       <div style="height:140px;background:var(--app-surface-subtle);border-bottom:1px solid var(--app-border);display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;border-radius:12px 12px 0 0">
          ${d.icon}
-         <div style="position:absolute;top:8px;right:8px;background:#fff;padding:4px;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,0.1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg></div>
+         <div style="position:absolute;top:8px;right:8px;background:#fff;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,0.1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg></div>
       </div>
       <div style="padding:16px">
          <div style="font-size:14px;font-weight:700;color:var(--app-strong);margin-bottom:4px">${d.typeLabel}</div>
@@ -19704,12 +19733,14 @@ function openDriveUpload() {
   
   showDrawer(`
     <div class="dh"><div class="dtl">Upload Document</div><span class="xb" onclick="closeM()">×</span></div>
-    <div class="fg"><div class="fl">Project</div><select class="fi" id="du-proj">${projOptions}</select></div>
-    <div class="fg"><div class="fl">Document Type</div><select class="fi" id="du-type">${typeOptions}</select></div>
-    <div class="fg"><div class="fl">File URL (Mock)</div><input type="text" class="fi" id="du-file" placeholder="https://drive.google.com/file/d/..."></div>
-    <div class="fg"><div class="fl">Date / Due Date</div><input type="date" class="fi" id="du-date"></div>
-    <div class="fg"><div class="fl">Notes</div><textarea class="fi" id="du-note" rows="2" placeholder="Optional notes..."></textarea></div>
-    <div style="margin-top:16px"><button class="btn bp" style="width:100%" onclick="saveDriveUpload()">Upload File</button></div>
+    <div class="db">
+      <div class="fg"><div class="fl">Project</div><select class="fi" id="du-proj">${projOptions}</select></div>
+      <div class="fg"><div class="fl">Document Type</div><select class="fi" id="du-type">${typeOptions}</select></div>
+      <div class="fg"><div class="fl">File URL (Mock)</div><input type="text" class="fi" id="du-file" placeholder="https://drive.google.com/file/d/..."></div>
+      <div class="fg"><div class="fl">Date / Due Date</div><input type="date" class="fi" id="du-date"></div>
+      <div class="fg"><div class="fl">Notes</div><textarea class="fi" id="du-note" rows="2" placeholder="Optional notes..."></textarea></div>
+      <button class="btn bp" style="width:100%;margin-top:16px;padding:12px;font-size:14px;justify-content:center" onclick="saveDriveUpload()">Upload File</button>
+    </div>
   `);
 }
 
