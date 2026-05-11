@@ -41,6 +41,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       Customers
     </div>
+    <div class="nav-item ni" onclick="nav(this,'emps')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+        Employees
+    </div>
 
     <div class="nav-item ni" onclick="nav(this,'smperf')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
@@ -69,12 +73,9 @@
     <div class="sidebar-group-label">System & Setup</div>
     <div class="nav-item ni" onclick="nav(this,'suppliers')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-        Suppliers
+        Vendors
     </div>
-    <div class="nav-item ni" onclick="nav(this,'emps')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
-        Employees
-    </div>
+
     <div class="nav-item ni" onclick="nav(this,'tpls')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
         Project Templates
@@ -287,16 +288,16 @@
     <div class="pg" id="pg-suppliers">
       <div class="fh-page-header">
         <div>
-          <h1 class="phh-title">Supplier 360 View</h1>
+          <h1 class="phh-title">Vendor 360 View</h1>
           <p class="phh-sub">External resource and vendor management</p>
         </div>
         <div class="phh-actions">
-           <button class="fh-btn primary" onclick="addSupplier()">+ Supplier</button>
+           <button class="fh-btn primary" onclick="addSupplier()">+ Vendor</button>
         </div>
       </div>
 
       <div class="filters">
-        <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Search suppliers..." id="ss" oninput="rS()"></div>
+        <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Search vendors..." id="ss" oninput="rS()"></div>
         <select class="fs" id="sng" onchange="rS()"><option value="">All Industries</option></select>
         <select class="fs" id="stype" onchange="rS()"><option value="">All Types</option><option>Company</option><option>Freelancer</option></select>
         <div class="tabs" style="margin-left:auto;overflow-x:auto">
@@ -313,7 +314,7 @@
         <div class="fh-datacard-body" style="overflow-x:auto">
             <table class="data">
               <thead><tr>
-                <th>Supplier Name</th>
+                <th>Vendor Name</th>
                 <th>Type</th>
                 <th>Services</th>
                 <th>Industry</th>
@@ -563,6 +564,7 @@
         <button class="stab" onclick="stab(this,'s-cat')">Categories</button>
         <button class="stab" onclick="stab(this,'s-status')">Statuses</button>
         <button class="stab" onclick="stab(this,'s-ng')">Industries</button>
+        <button class="stab" onclick="stab(this,'s-hub')">Hub & Spoke</button>
       </div>
       <div id="s-emp" class="tab-content active">
         <div class="fh-datacard">
@@ -652,6 +654,32 @@
            </div>
            <div class="fh-datacard-body" style="padding:16px">
              <div id="ng-list" style="display:flex;flex-direction:column;gap:8px"></div>
+           </div>
+         </div>
+      </div>
+
+      <div id="s-hub" class="tab-content">
+         <div class="fh-datacard">
+           <div class="fh-datacard-head" style="display:flex;justify-content:space-between;align-items:center">
+              <div style="display:flex;align-items:center;gap:12px">
+                 <h3 class="dc-title">Danh sách Hub & Spoke (<span id="hub-count"></span>)</h3>
+                 <button class="btn bp" style="padding:4px 12px;font-size:12px" onclick="openAddHub()">+ Thêm</button>
+              </div>
+              <div class="search" style="margin:0;width:250px">
+                 <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                 <input type="text" placeholder="Tìm kiếm..." id="hs-search" oninput="renderHubs()">
+              </div>
+           </div>
+           <div class="fh-datacard-body" style="padding:0">
+             <table class="data">
+               <thead><tr>
+                 <th>Type</th>
+                 <th>Tên Hub / Spoke</th>
+                 <th>Khách hàng liên kết</th>
+                 <th>Mức độ ưu tiên</th>
+               </tr></thead>
+               <tbody id="hub-tbody"></tbody>
+             </table>
            </div>
          </div>
       </div>
@@ -14842,7 +14870,7 @@ function nav(el, id) {
   document.getElementById('ptitle').textContent = {
     dash: '3S Dashboard Management',
     custs: 'Customer 360 View',
-    suppliers: 'Supplier 360 View',
+    suppliers: 'Vendor 360 View',
     projs: 'Project',
     tix: 'Tasks',
     emps: 'Employee 360 View',
@@ -15543,7 +15571,7 @@ function rE() {
     const ngs = [...new Set(ts.map(t=>t.ng))];
     const late = ts.filter(t=>t.st==='Late').length;
     const byPj = Object.entries(ts.reduce((a,t)=>{a[pjn(t.pid)]=(a[pjn(t.pid)]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]).slice(0,3);
-    return `<div class="elist-card">
+    return `<div class="elist-card" onclick="openEmpModal('${e}')" style="cursor:pointer">
       <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px">
         <div class="eavg" style="background:${EBG[i%5]};color:${EFG[i%5]}">${e.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
         <div style="flex:1">
@@ -15558,6 +15586,133 @@ function rE() {
     </div>`;
   }).join('');
 }
+
+function openEmpModal(e) {
+  const ts = tickets.filter(t => t.pic === e);
+  const done = ts.filter(t => t.st === 'Done').length;
+  const late = ts.filter(t => t.st === 'Late').length;
+  const pct = ts.length ? Math.round(done/ts.length*100) : 0;
+  const ini = e.split(' ').map(w=>w[0]).join('').slice(0,2);
+  
+  // Group tickets by project
+  const projs = {};
+  ts.forEach(t => {
+    const pid = t.pid || 'Khác';
+    if (!projs[pid]) projs[pid] = [];
+    projs[pid].push(t);
+  });
+
+  const pKeys = Object.keys(projs);
+  
+  const htmlProjs = pKeys.length === 0 
+    ? '<div style="font-size:13px;color:var(--color-dim);text-align:center;padding:24px 0">Chưa tham gia dự án nào</div>' 
+    : (() => {
+        let tabsHtml = `
+          <style>
+            .emp-mod-tabs::-webkit-scrollbar { display: none; }
+          </style>
+          <div class="tabs fh-tabs emp-mod-tabs" style="border-bottom:1px solid var(--app-border-strong);padding:0 20px;background:#fff;margin-bottom:0;display:flex;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;">`;
+        pKeys.forEach((pid, i) => {
+          const pName = pid === 'Khác' ? 'Dự án khác' : pjn(pid);
+          tabsHtml += `<button class="stab ${i===0?'on':''}" onclick="empModTab(this, 'emod-${pid}')" style="padding:12px 16px;white-space:nowrap;flex-shrink:0">${pName}</button>`;
+        });
+        tabsHtml += `</div>`;
+
+        let contentHtml = `<div id="emp-mod-content" style="padding:20px">`;
+        pKeys.forEach((pid, i) => {
+          const pTix = projs[pid];
+          const statCounts = {};
+          pTix.forEach(t => { statCounts[t.st] = (statCounts[t.st] || 0) + 1; });
+          
+          const statHtml = `
+            <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+              <div style="background:#fff;border:1px solid var(--app-border-strong);border-radius:6px;padding:12px 16px;flex:1;min-width:120px">
+                 <div style="font-size:11px;color:var(--color-dim);text-transform:uppercase;font-weight:600;margin-bottom:4px">Tổng Tickets</div>
+                 <div style="font-size:24px;font-weight:700;color:var(--app-strong)">${pTix.length}</div>
+              </div>
+              ${Object.entries(statCounts).map(([st, cnt]) => {
+                let bColor = '#185FA5';
+                if(st==='Done') bColor='#0F6E56';
+                if(st==='Late') bColor='#A32D2D';
+                if(st==='In Progress') bColor='#D97706';
+                return `
+                <div style="background:#fff;border:1px solid var(--app-border-strong);border-radius:6px;padding:12px 16px;flex:1;min-width:120px;border-left:4px solid ${bColor}">
+                   <div style="font-size:11px;color:var(--color-dim);text-transform:uppercase;font-weight:600;margin-bottom:4px">${st}</div>
+                   <div style="font-size:24px;font-weight:700;color:var(--app-strong)">${cnt}</div>
+                </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+
+          const tixHtml = `
+            <div class="fh-datacard" style="margin-bottom:0">
+              <div class="fh-datacard-body" style="padding:0">
+                <table class="data">
+                  <thead>
+                    <tr>
+                      <th style="width:70px">ID</th>
+                      <th>Title</th>
+                      <th>Svc</th>
+                      <th>Cat.2</th>
+                      <th style="width:90px;text-align:center">Status</th>
+                      <th style="width:80px">Progress</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${pTix.map(t => `
+                      <tr>
+                        <td style="font-family:monospace;font-size:10px;color:var(--app-primary)">${t.id}</td>
+                        <td style="font-weight:500;color:var(--app-strong)">${t.title}</td>
+                        <td><span class="pill ${c1c(t.c1)}">${t.c1}</span></td>
+                        <td style="color:var(--color-dim);font-size:12px">${t.c2}</td>
+                        <td style="text-align:center"><span class="pill ${stc(t.st)}">${t.st}</span></td>
+                        <td><div class="pb"><div class="pf" style="width:${t.pct}%;background:${t.pct===100?'#0F6E56':'#185FA5'}"></div></div></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+
+          contentHtml += `<div id="emod-${pid}" class="tab-content ${i===0?'active':''}">${statHtml}${tixHtml}</div>`;
+        });
+        contentHtml += `</div>`;
+        
+        return tabsHtml + contentHtml;
+      })();
+
+  showDrawer(`
+    <div class="dh" style="align-items:flex-start;padding-bottom:12px;border-bottom:none">
+      <div style="display:flex; gap:16px; align-items:center; flex:1">
+        <div style="width:56px;height:56px;border-radius:12px;background:var(--app-primary-tint);color:var(--app-primary);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;font-family:var(--font-display)">${ini}</div>
+        <div style="flex:1">
+          <div style="font-size:20px;font-weight:800;color:var(--app-strong);font-family:var(--font-display);letter-spacing:-0.02em;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            ${e}
+          </div>
+          <div style="font-size:13px;color:var(--color-dim);margin-bottom:4px">
+             Tổng số: <strong style="color:var(--app-strong)">${ts.length} tickets</strong> · Hoàn thành: <strong style="color:var(--app-primary)">${pct}%</strong>
+             ${late>0 ? ` · <strong style="color:#A32D2D">${late} trễ</strong>` : ''}
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:10px">
+        <span class="xb" onclick="closeM()">×</span>
+      </div>
+    </div>
+    <div class="db" style="padding:0;background:var(--app-surface-subtle);height:calc(100vh - 100px);overflow-y:auto">
+       ${htmlProjs}
+    </div>
+  `);
+}
+
+window.empModTab = function(btn, tid) {
+  btn.closest('.tabs').querySelectorAll('.stab').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('#emp-mod-content .tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById(tid).classList.add('active');
+};
 
 /* ===================== DRAWER ===================== */
 function showDrawer(html) {
@@ -16314,12 +16469,176 @@ function stab(btn, tid) {
   btn.classList.add('on');
   document.querySelectorAll('#pg-settings .tab-content').forEach(t => t.classList.remove('active'));
   document.getElementById(tid).classList.add('active');
-  const fns = {'s-emp': renderEmps, 's-kh': () => { buildHubF(); renderKH(); }, 's-cat': renderCat, 's-status': renderStatus, 's-ng': renderNg, 's-template': renderTemplates};
+  const fns = {'s-emp': renderEmps, 's-kh': () => { buildHubF(); renderKH(); }, 's-cat': renderCat, 's-status': renderStatus, 's-ng': renderNg, 's-hub': renderHubs, 's-template': renderTemplates};
   fns[tid]?.();
 }
 function rSettings() { renderEmps(); }
 
 // ═══════════════ EMPLOYEES ═══════════════
+function renderHubs() {
+  let hs = [];
+  customers.forEach(c => {
+    if (c.hub && c.hub.trim() !== '') {
+      hs.push({ type: 'Hub', name: c.hub, cust: c.name, cid: c.id, primary: true });
+    }
+    if (c.addresses && c.addresses.length > 0) {
+      c.addresses.forEach(a => {
+        if (a.type === 'Spoke' || a.type === 'Warehouse') {
+          hs.push({ type: a.type, name: a.address, cust: c.name, cid: c.id, primary: a.is_primary });
+        }
+      });
+    }
+  });
+  
+  const kw = (document.getElementById('hs-search')?.value || '').toLowerCase();
+  if (kw) {
+    hs = hs.filter(h => h.name.toLowerCase().includes(kw) || h.cust.toLowerCase().includes(kw));
+  }
+
+  document.getElementById('hub-count').textContent = hs.length;
+  document.getElementById('hub-tbody').innerHTML = hs.map(h => {
+    const isSpoke = h.type === 'Spoke';
+    const bg = isSpoke ? 'var(--app-primary-tint)' : '#FCE8E6';
+    const fg = isSpoke ? 'var(--app-primary)' : '#A32D2D';
+    return `
+      <tr style="cursor:pointer" onclick="openEditHub('${h.cid}', decodeURIComponent('${encodeURIComponent(h.name)}'), '${h.type}')">
+        <td style="width:100px"><span class="pill" style="background:${bg};color:${fg}">${h.type}</span></td>
+        <td style="font-weight:500">${h.name}</td>
+        <td><a href="#" onclick="event.stopPropagation();openC('${h.cid}');return false;" style="text-decoration:none;color:var(--app-primary);font-weight:600">${h.cust}</a></td>
+        <td style="width:120px">${h.primary ? '<span style="background:var(--app-primary);color:white;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:700">PRIMARY</span>' : ''}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function openAddHub() {
+  const custOptions = customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  showDrawer(`
+    <div class="dh"><div class="dtl">Thêm Hub / Spoke</div><span class="xb" onclick="closeM()">×</span></div>
+    <div class="fg">
+      <div class="fl">Khách hàng *</div>
+      <select class="fi" id="h-cust">${custOptions}</select>
+    </div>
+    <div class="fg">
+      <div class="fl">Loại *</div>
+      <select class="fi" id="h-type">
+        <option value="Hub">Hub</option>
+        <option value="Spoke">Spoke</option>
+        <option value="Warehouse">Warehouse</option>
+      </select>
+    </div>
+    <div class="fg">
+      <div class="fl">Tên / Địa chỉ *</div>
+      <input class="fi" id="h-name" placeholder="Ví dụ: Kho trung tâm, hoặc 123 Đường A...">
+    </div>
+    <div class="fg" style="display:flex;align-items:center;gap:8px">
+      <input type="checkbox" id="h-primary" style="width:16px;height:16px;cursor:pointer">
+      <label for="h-primary" style="font-size:13px;font-weight:500;cursor:pointer">Là địa điểm chính (Primary)</label>
+    </div>
+    <button class="btn bp" style="width:100%;margin-top:16px" onclick="saveHub()">Lưu</button>
+  `);
+}
+
+function openEditHub(cid, oldName, type) {
+  const c = customers.find(x => x.id === cid);
+  if(!c) return;
+  const custOptions = customers.map(x => `<option value="${x.id}" ${x.id===cid?'selected':''}>${x.name}</option>`).join('');
+  let isPrimary = false;
+  if(type === 'Hub' && c.hub === oldName) isPrimary = true;
+  else if(c.addresses) {
+    const a = c.addresses.find(x => x.address === oldName && x.type === type);
+    if(a) isPrimary = a.is_primary;
+  }
+  
+  showDrawer(`
+    <div class="dh"><div class="dtl">Chỉnh sửa Hub / Spoke</div><span class="xb" onclick="closeM()">×</span></div>
+    <div class="fg">
+      <div class="fl">Khách hàng *</div>
+      <select class="fi" id="h-cust" disabled>${custOptions}</select>
+    </div>
+    <div class="fg">
+      <div class="fl">Loại *</div>
+      <select class="fi" id="h-type">
+        <option value="Hub" ${type==='Hub'?'selected':''}>Hub</option>
+        <option value="Spoke" ${type==='Spoke'?'selected':''}>Spoke</option>
+        <option value="Warehouse" ${type==='Warehouse'?'selected':''}>Warehouse</option>
+      </select>
+    </div>
+    <div class="fg">
+      <div class="fl">Tên / Địa chỉ *</div>
+      <input class="fi" id="h-name" value="${oldName.replace(/"/g,"&quot;")}">
+    </div>
+    <div class="fg" style="display:flex;align-items:center;gap:8px">
+      <input type="checkbox" id="h-primary" ${isPrimary?'checked':''} style="width:16px;height:16px;cursor:pointer">
+      <label for="h-primary" style="font-size:13px;font-weight:500;cursor:pointer">Là địa điểm chính (Primary)</label>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:16px">
+      <button class="btn" style="flex:1;background:#FCEBEB;color:#A32D2D;border:1px solid #FCEBEB" onclick="delHub('${cid}', decodeURIComponent('${encodeURIComponent(oldName)}'), '${type}')">Xóa</button>
+      <button class="btn bp" style="flex:2" onclick="saveHub('${cid}', decodeURIComponent('${encodeURIComponent(oldName)}'), '${type}')">Cập nhật</button>
+    </div>
+  `);
+}
+
+function saveHub(origCid, origName, origType) {
+  const cid = document.getElementById('h-cust').value;
+  const type = document.getElementById('h-type').value;
+  const name = document.getElementById('h-name').value.trim();
+  const isPrimary = document.getElementById('h-primary').checked;
+  if(!name) { alert('Vui lòng nhập tên/địa chỉ!'); return; }
+  
+  const c = customers.find(x => x.id === cid);
+  if(!c) return;
+  if(!c.addresses) c.addresses = [];
+
+  if(origCid && origName && origType) {
+    let found = false;
+    for(let a of c.addresses) {
+       if(a.address === origName && a.type === origType) {
+          a.type = type;
+          a.address = name;
+          a.is_primary = isPrimary;
+          found = true;
+          break;
+       }
+    }
+    if(!found && origType === 'Hub' && c.hub === origName) {
+       c.addresses.push({type, address: name, is_primary: isPrimary});
+    }
+  } else {
+    c.addresses.push({type, address: name, is_primary: isPrimary});
+  }
+
+  const pHub = c.addresses.find(x => x.type === 'Hub' && x.is_primary);
+  if(pHub) c.hub = pHub.address;
+  else {
+     const anyHub = c.addresses.find(x => x.type === 'Hub');
+     if(anyHub) c.hub = anyHub.address;
+  }
+
+  closeM();
+  renderHubs();
+}
+
+function delHub(cid, name, type) {
+  if(!confirm('Xác nhận xóa địa điểm này?')) return;
+  const c = customers.find(x => x.id === cid);
+  if(!c) return;
+  if(c.addresses) {
+    c.addresses = c.addresses.filter(x => !(x.address === name && x.type === type));
+  }
+  if(type === 'Hub' && c.hub === name) c.hub = "";
+  
+  const pHub = c.addresses?.find(x => x.type === 'Hub' && x.is_primary);
+  if(pHub) c.hub = pHub.address;
+  else {
+     const anyHub = c.addresses?.find(x => x.type === 'Hub');
+     if(anyHub) c.hub = anyHub.address;
+  }
+
+  closeM();
+  renderHubs();
+}
+
 const EBG2 = ['#E6F1FB','#EEEDFE','#E1F5EE','#FAEEDA','#EAF3DE'];
 const EFG2 = ['#0C447C','#3C3489','#085041','#633806','#27500A'];
 function renderEmps() {
@@ -19348,7 +19667,7 @@ function s360tab(btn, tid) {
 
 function addSupplier() {
   showDrawer(`
-    <div class="dh"><div class="dtl">Thêm Supplier mới</div><span class="xb" onclick="closeM()">×</span></div>
+    <div class="dh"><div class="dtl">Thêm Vendor mới</div><span class="xb" onclick="closeM()">×</span></div>
     <div class="db">
       <div class="fg">
         <label class="fl">Tên supplier *</label>
@@ -19359,7 +19678,7 @@ function addSupplier() {
         <textarea id="sp-desc" class="fi" rows="2" placeholder="Mô tả ngắn gọn về supplier"></textarea>
       </div>
       <div class="fg">
-        <label class="fl">Loại Supplier *</label>
+        <label class="fl">Loại Vendor *</label>
         <select id="sp-type" class="fi">
           <option value="Company">Company</option>
           <option value="Freelancer">Freelancer</option>
@@ -19386,7 +19705,7 @@ function addSupplier() {
           ${employees.map(e=>`<option>${e.name}</option>`).join('')}
         </select>
       </div>
-      <button class="btn bp" onclick="saveSupplier()" style="width:100%;margin-top:16px;padding:12px;font-size:14px;justify-content:center">💾 Lưu supplier</button>
+      <button class="btn bp" onclick="saveSupplier()" style="width:100%;margin-top:16px;padding:12px;font-size:14px;justify-content:center">💾 Lưu vendor</button>
     </div>
   `);
 }
@@ -19429,7 +19748,7 @@ function editSupplier(id) {
   
   showDrawer(`
     <div class="dh">
-      <div>Chỉnh sửa Supplier</div>
+      <div>Chỉnh sửa Vendor</div>
       <span class="xb" onclick="closeM()">×</span>
     </div>
     <div class="fg">
@@ -19441,7 +19760,7 @@ function editSupplier(id) {
       <textarea id="sp-desc" class="fi" rows="2">${sp.desc||''}</textarea>
     </div>
     <div class="fg">
-      <label class="fl">Supplier Group *</label>
+      <label class="fl">Vendor Group *</label>
       <select id="sp-group" class="fi">
         <option value="Outsource" ${sp.supplier_group==='Outsource'?'selected':''}>Outsource</option>
         <option value="Other" ${sp.supplier_group==='Other'?'selected':''}>Other</option>
@@ -19480,7 +19799,7 @@ function updateSupplier(id) {
 function addSupplierAddress(supplierId) {
   showDrawer(`
     <div class="dh">
-      <div>Thêm địa chỉ cho Supplier</div>
+      <div>Thêm địa chỉ cho Vendor</div>
       <span class="xb" onclick="closeM()">×</span>
     </div>
     <div style="margin-bottom:12px">
